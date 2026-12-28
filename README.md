@@ -22,10 +22,9 @@ Then follow the route it prints. If you already have a research question, ideati
 
 - Causal design: `difference-in-differences`, `aer-identification`, `aer-robustness`, plus the core's `design-of-experiments`, `power-analysis` and `preregister`.
 - Experiments: `rct-core-design`, `rct-randomization`, `rct-power-calculations`, `rct-data-analysis`, `rct-ethics-registration`.
-- Surveys and measurement: `survey-design`, `survey-weighting`, `survey-sample-size`, `survey-bias-check`, `conjoint-design`, `conjoint-diagnostics`, `likert-analysis`, `maxdiff-design`.
-- Qualitative work: `thematic-analysis`, `qualitative-analysis`, `fieldwork-methods`, `mixed-methods-instrument-design`, `codebook-construct`, `irr-report`, `saturation-assess`.
-- Ethics and transparency: `irb-protocol`, `informed-consent`, `osf-prereg`, `replication-package`, `aer-replication`.
-- Text and open response: `text-classification`, `topic-modeling`, `open-ended-coding` (core).
+- Surveys and measurement: `survey-weighting`, `survey-sample-size`, `survey-bias-check`, `likert-analysis`, `maxdiff-design`.
+- Qualitative work: `thematic-analysis`, `codebook-construct`, `irr-report`, `saturation-assess`, `mixed-methods-instrument-design`, plus the core's `open-ended-coding` and `generate-codebook`.
+- Replication: `replication-package` and `aer-replication`.
 
 ## Field skills in this repository (20)
 
@@ -54,9 +53,10 @@ Then follow the route it prints. If you already have a research question, ideati
 
 ## What this repository does not cover
 
-- No econometric software tutorials: `stata-replication` and `simulation-study` in the core cover the run, but there is no Stata or R language course here.
+- No conjoint, Kano, MaxDiff-beyond-design or Van Westendorp analysis suite: `maxdiff-design` designs the study, but the wider product-research toolkit was not vendored.
+- No survey instrument drafting skill beyond `survey-bias-check`, and no IRB protocol writer: `rct-ethics-registration` covers trial registration, not ethics-board paperwork.
+- No topic modelling or text classification, and no Stata or R language course; `stata-replication` and `simulation-study` in the core cover the run.
 - No clinical or biomedical methods; those live in the medicine and public-health repos.
-- No theory-first political philosophy or normative argument; the humanities repo carries close reading and source criticism.
 
 ## How this pipeline changes for this field
 
