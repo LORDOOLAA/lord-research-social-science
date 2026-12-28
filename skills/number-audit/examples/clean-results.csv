@@ -1,0 +1,3 @@
+model,accuracy,ece
+baseline,71.2,0.091
+ours,74.1,0.047

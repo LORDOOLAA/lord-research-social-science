@@ -1,0 +1,24 @@
+# The smallest case that shows the gap: one person, three tasks, two of them
+# independent. The dependency graph finishes on 2027-01-19. The same person has
+# 25 days of work, so the plan finishes on 2027-01-29.
+start: "2027-01-04"
+deadline: "2027-01-20"
+tasks:
+  - id: baseline
+    name: "Reproduce the baseline"
+    days: 10
+    depends_on: []
+    owner: "student"
+    done: false
+  - id: lit
+    name: "Literature sweep"
+    days: 10
+    depends_on: []
+    owner: "student"
+    done: false
+  - id: draft
+    name: "Draft"
+    days: 5
+    depends_on: [baseline, lit]
+    owner: "student"
+    done: false

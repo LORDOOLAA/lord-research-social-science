@@ -1,0 +1,5 @@
+{
+  "metrics": {"accuracy": 0.741, "ece": 0.047},
+  "rel_tol": 0.002,
+  "command": "python3 run_demo.py"
+}

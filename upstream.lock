@@ -1,0 +1,692 @@
+# Upstream pins for every vendored skill. Generated 2026-12-28.
+# One block per source repository: commit, licence, date checked, vendored paths.
+# The lifecycle pins are those of the shared pipeline at core commit d67fd6b.
+# To update: fetch the new commit, diff against the vendored copy, re-copy if it matters,
+# bump commit and checked, then update CREDITS.md. The sync job reads this file.
+
+K-Dense-AI/scientific-agent-skills:
+  commit: e4e38c16181e688f379e7fbe287a9fae882b447d
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/hypothesis-generation
+      path: skills/hypothesis-generation
+      files: 28
+    - vendored: skills/scientific-brainstorming
+      path: skills/scientific-brainstorming
+      files: 11
+    - vendored: skills/literature-review
+      path: skills/literature-review
+      files: 13
+    - vendored: skills/experimental-design
+      path: skills/experimental-design
+      files: 8
+    - vendored: skills/exploratory-data-analysis
+      path: skills/exploratory-data-analysis
+      files: 22
+    - vendored: skills/pytorch-lightning
+      path: skills/pytorch-lightning
+      files: 12
+    - vendored: skills/statistical-analysis
+      path: skills/statistical-analysis
+      files: 8
+    - vendored: skills/scientific-visualization
+      path: skills/scientific-visualization
+      files: 19
+    - vendored: skills/scientific-writing
+      path: skills/scientific-writing
+      files: 32
+    - vendored: skills/citation-management
+      path: skills/citation-management
+      files: 23
+    - vendored: skills/peer-review
+      path: skills/peer-review
+      files: 25
+    - vendored: skills/scientific-slides
+      path: skills/scientific-slides
+      files: 25
+    - vendored: skills/latex-posters
+      path: skills/latex-posters
+      files: 18
+
+ShaishavMaisuria/research-paper-lifecycle-skills:
+  commit: cf30d6452cc6fd0570dd760eb65696f4a3485398
+  licence: Apache-2.0
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/check-originality
+      path: skills/check-originality
+      files: 4
+    - vendored: skills/draft-related-work
+      path: skills/draft-related-work
+      files: 8
+    - vendored: skills/polish-tables-figures
+      path: skills/polish-tables-figures
+      files: 9
+    - vendored: skills/verify-results
+      path: skills/verify-results
+      files: 8
+    - vendored: skills/write-abstract
+      path: skills/write-abstract
+      files: 9
+    - vendored: skills/verify-citations
+      path: skills/verify-citations
+      files: 7
+    - vendored: skills/verify-claims
+      path: skills/verify-claims
+      files: 5
+    - vendored: skills/simulate-reviewers
+      path: skills/simulate-reviewers
+      files: 7
+    - vendored: skills/select-venue
+      path: skills/select-venue
+      files: 6
+    - vendored: skills/paper-profile
+      path: skills/paper-profile
+      files: 6
+    - vendored: skills/parse-cfp
+      path: skills/parse-cfp
+      files: 5
+    - vendored: skills/tailor-to-venue
+      path: skills/tailor-to-venue
+      files: 11
+    - vendored: skills/fit-page-limit
+      path: skills/fit-page-limit
+      files: 4
+    - vendored: skills/anonymize-paper
+      path: skills/anonymize-paper
+      files: 5
+    - vendored: skills/prepare-camera-ready
+      path: skills/prepare-camera-ready
+      files: 8
+    - vendored: skills/preflight-check
+      path: skills/preflight-check
+      files: 11
+    - vendored: skills/prepare-artifacts
+      path: skills/prepare-artifacts
+      files: 8
+    - vendored: skills/write-rebuttal
+      path: skills/write-rebuttal
+      files: 10
+    - vendored: skills/triage-reviews
+      path: skills/triage-reviews
+      files: 6
+    - vendored: skills/write-talk-script
+      path: skills/write-talk-script
+      files: 6
+    - vendored: skills/rehearse-qa
+      path: skills/rehearse-qa
+      files: 7
+    - vendored: skills/polish-prose
+      path: skills/polish-prose
+      files: 8
+    - vendored: skills/refactor-structure
+      path: skills/refactor-structure
+      files: 5
+    - vendored: skills/test-research-code
+      path: skills/test-research-code
+      files: 6
+    - vendored: skills/refactor-research-code
+      path: skills/refactor-research-code
+      files: 4
+
+isshikiayane/research-workflow-skills:
+  commit: 3d3cd18a97c49816adc35002f0f3aa41469a103d
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/research-question-audit
+      path: research-question-audit
+      files: 3
+    - vendored: skills/data-leakage-audit
+      path: data-leakage-audit
+      files: 4
+    - vendored: skills/experiment-audit
+      path: experiment-audit
+      files: 3
+
+wanshuiyin/Anti-Autoresearch:
+  commit: af7f6d24372ba8be93d2c535d45145e649697e92
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/novelty-duplication-advisory
+      path: skills/novelty-duplication-advisory
+      files: 2
+    - vendored: skills/eval-design-forensics
+      path: skills/eval-design-forensics
+      files: 2
+    - vendored: skills/adversarial-case-builder
+      path: skills/adversarial-case-builder
+      files: 2
+    - vendored: skills/experiment-forensics
+      path: skills/experiment-forensics
+      files: 2
+    - vendored: skills/baseline-comparison-audit
+      path: skills/baseline-comparison-audit
+      files: 2
+    - vendored: skills/proof-derivation-forensics
+      path: skills/proof-derivation-forensics
+      files: 2
+    - vendored: skills/ai-style-impressions
+      path: skills/ai-style-impressions
+      files: 2
+    - vendored: skills/consistency-audit
+      path: skills/consistency-audit
+      files: 2
+    - vendored: skills/citation-forensics
+      path: skills/citation-forensics
+      files: 2
+    - vendored: skills/evidence-ledger
+      path: skills/evidence-ledger
+      files: 2
+    - vendored: skills/presentation-signals
+      path: skills/presentation-signals
+      files: 2
+
+huangkiki/dailypaper-skills:
+  commit: cf19b4e935947ac83447fa8b4b09264e4bf269f6
+  licence: Apache-2.0
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/daily-papers
+      path: skills/daily-papers
+      files: 8
+    - vendored: skills/_shared
+      path: skills/_shared
+      files: 12
+    - vendored: skills/daily-papers-fetch
+      path: skills/daily-papers-fetch
+      files: 3
+    - vendored: skills/daily-papers-review
+      path: skills/daily-papers-review
+      files: 4
+    - vendored: skills/daily-papers-notes
+      path: skills/daily-papers-notes
+      files: 4
+    - vendored: skills/paper-reader
+      path: skills/paper-reader
+      files: 14
+
+Yuan1z0825/nature-skills:
+  commit: ac2fb6a7c7c537ce9e06688393b1fe8b2e3b00ca
+  licence: Apache-2.0
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/nature-paper-card
+      path: skills/nature-paper-card
+      files: 23
+    - vendored: skills/nature-experiment-log
+      path: skills/nature-experiment-log
+      files: 12
+    - vendored: docs/nature-paper-card-tutorial.md
+      path: docs/nature-paper-card-tutorial.md
+      files: 1
+    - vendored: docs/nature-paper-card-tutorial_EN.md
+      path: docs/nature-paper-card-tutorial_EN.md
+      files: 1
+    - vendored: docs/open-source-agent-frameworks.md
+      path: docs/open-source-agent-frameworks.md
+      files: 1
+    - vendored: docs/open-source-agent-frameworks_EN.md
+      path: docs/open-source-agent-frameworks_EN.md
+      files: 1
+    - vendored: docs/skill-scope-smoke-evaluation.md
+      path: docs/skill-scope-smoke-evaluation.md
+      files: 1
+
+nebutra/mineru-skill:
+  commit: 02433d814f3da2a81b59cf9b8f3b8430aa05b21b
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/mineru
+      path: skills/mineru
+      files: 31
+
+wentorai/research-plugins:
+  commit: bf44b3cd617fa94c8a1b254c5d1987142ca3d631
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/citation-network-builder
+      path: skills/tools/knowledge-graph/citation-network-builder
+      files: 2
+
+chtc66/academic-skills:
+  commit: 126e2351d75da06a98b189c4f624eabc9755873e
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/research-gap-finder
+      path: research-gap-finder
+      files: 5
+
+Galaxy-Dawn/claude-scholar:
+  commit: edc023c5a072be702ec743a79f5e32ce64fa8c6c
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/zotero-obsidian-bridge
+      path: skills/zotero-obsidian-bridge
+      files: 8
+    - vendored: skills/obsidian-literature-workflow
+      path: skills/obsidian-literature-workflow
+      files: 12
+
+pedrohcgs/claude-code-my-workflow:
+  commit: fe7077463c06e6d1572bb6c13d1b00525a4ff28e
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/power-analysis
+      path: .claude/skills/power-analysis
+      files: 2
+    - vendored: skills/preregister
+      path: .claude/skills/preregister
+      files: 2
+    - vendored: skills/interview-me
+      path: .claude/skills/interview-me
+      files: 2
+    - vendored: skills/simulation-study
+      path: .claude/skills/simulation-study
+      files: 2
+    - vendored: skills/data-analysis
+      path: .claude/skills/data-analysis
+      files: 2
+    - vendored: skills/stata-replication
+      path: .claude/skills/stata-replication
+      files: 2
+
+poemswe/co-researcher:
+  commit: a26f273b7eea68d9a05d3b93635f11b6314608a4
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/ethics-review
+      path: skills/ethics-review
+      files: 2
+
+fcakyon/labrat:
+  commit: 64aeccabc8428088040c210c8372ac0068aba667
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/setup
+      path: plugin/skills/setup
+      files: 2
+    - vendored: skills/dataset-curation
+      path: plugin/skills/dataset-curation
+      files: 2
+    - vendored: skills/launch
+      path: plugin/skills/launch
+      files: 3
+    - vendored: skills/reproduce
+      path: plugin/skills/reproduce
+      files: 9
+    - vendored: skills/debug
+      path: plugin/skills/debug
+      files: 2
+    - vendored: skills/paper-write
+      path: plugin/skills/paper-write
+      files: 18
+    - vendored: skills/literature-research
+      path: plugin/skills/literature-research
+      files: 3
+    - vendored: skills/paper-check
+      path: plugin/skills/paper-check
+      files: 3
+
+Aperivue/medsci-skills:
+  commit: b26b586d3ee7ef7405e2d111735477e31aed5de0
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/generate-codebook
+      path: skills/generate-codebook
+      files: 6
+
+chgagne/claude-skills-research:
+  commit: da3972b13db5581080e92208597268782bbea68d
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/running-cluster-experiments
+      path: running-cluster-experiments
+      files: 4
+
+fangdididi/chart-says-so:
+  commit: f25acbc936e5b69b47ad0efe228aa5bb030825a3
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/chart-says-so
+      path: (repo root)
+      files: 12
+
+stephenturner/skill-deslop:
+  commit: a906154bef375d9d49ed2ad7da13b2db16f0d3d2
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/deslop
+      path: (repo root)
+      files: 10
+
+zch6a/paper-proof:
+  commit: e9e89fc2db547fa7ed59d89348c845004f24faa7
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/number-proof
+      path: (repo root)
+      note: adds a SKILL.md entry point at the folder root; upstream's lives in plugin/skills/paper-proof
+      files: 76
+
+chameleonn4/lab-weekly-report-skill:
+  commit: c90b2e6f294b4ef782f57759bd880c2db3ec8ba8
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/lab-weekly-report-skill
+      path: (repo root)
+      files: 9
+
+anthropics/skills:
+  commit: 719bc4d770751e89b8937629f83a2f87bcdef070
+  licence: Apache-2.0
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/docx
+      path: skills/docx
+      files: 62
+    - vendored: skills/pdf
+      path: skills/pdf
+      files: 13
+    - vendored: skills/pptx
+      path: skills/pptx
+      files: 59
+    - vendored: skills/xlsx
+      path: skills/xlsx
+      files: 54
+
+fkguo/nullius:
+  commit: 3188486f1eaf345dbe31827d08a50a9943e19b2b
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/idea-posterior
+      path: skills/idea-posterior
+      files: 44
+
+mronkko/claude-academic-research:
+  commit: 9f4c4c1b892b67205feb8cecb5b29f3a4aa12146
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/systematic-review
+      path: skills/systematic-review
+      files: 1
+    - vendored: skills/retrieving-pdfs
+      path: skills/retrieving-pdfs
+      files: 1
+    - vendored: skills/_glossary.md
+      path: skills/_glossary.md
+      files: 1
+    - vendored: skills/zotero-operations
+      path: skills/zotero-operations
+      files: 2
+
+nealcaren/social-data-analysis:
+  commit: 527018ce8d13fcb2eec5d1d53744137b391da35b
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/reading-agent
+      path: plugins/reading-agent/skills/reading-agent
+      files: 5
+
+jkitchin/knowhow:
+  commit: 4775feec8c945ab6337103ff1606e46c533de14c
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/design-of-experiments
+      path: skills/scientific/design-of-experiments
+      files: 9
+
+Pratikrishi97/sciagent-skills:
+  commit: 32662bbd17d09852073ddb26f38c5be9e28c022a
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/reproducible-environments
+      path: skills/reproducible-environments
+      files: 1
+
+wandb/skills:
+  commit: 064b014443828a75dd52f90f441e7731d3519252
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/experiment-tracking
+      path: skills/wandb-primary
+      files: 49
+
+questionpunk/research-skills:
+  commit: 668a5d0755adac02ef01c31d306c47b6d3d08f8f
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/open-ended-coding
+      path: skills/open-ended-coding
+      files: 33
+
+zjunlp/Mechanist:
+  commit: 67c887f82b2a471c641b1fc675eb034b455786c6
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/mechanism-methods
+      path: skills/mechanism-methods
+      files: 160
+    - vendored: skills/human-expertise
+      path: skills/human-expertise
+      files: 13
+    - vendored: skills/model-consultation
+      path: skills/model-consultation
+      files: 3
+    - vendored: skills/information-retrieval
+      path: skills/information-retrieval
+      files: 13
+
+sokolmarek/researcher:
+  commit: e4ddbf4eb8a93565a222c48797ed3e0dc6cf0945
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/latex-tables
+      path: skills/latex-tables
+      files: 1
+
+hanlulong/econ-writing-skill:
+  commit: f2bf7a22c5e3b37921a5e6c73bd1fb380a5e00e8
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/econ-writing
+      path: .claude/skills/econ-write
+      files: 5
+
+openraiser/paperfit:
+  commit: dc6b8cf03ed6dafd246b6788355703add8c2e1bb
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/overflow-repair
+      path: skills/overflow-repair
+      files: 1
+
+Marazii/research-co-pilot:
+  commit: f824e6c1a7d243c5b6efa0765f302fc68a7e5ae8
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/talk-builder
+      path: skills/talk-builder
+      files: 2
+    - vendored: docs/skill-network.md
+      path: docs/skill-network.md
+      files: 1
+    - vendored: docs/research-vault.md
+      path: docs/research-vault.md
+      files: 1
+    - vendored: examples/talk-builder
+      path: examples/talk-builder
+      files: 4
+    - vendored: commands/research.md
+      path: commands/research.md
+      files: 1
+
+adhiprib/citation-validator-prib:
+  commit: 27215cfd68c2aee4642d33dc0182df7783c508a2
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/citation-audit
+      path: (repo root)
+      files: 76
+
+OIerYangJZ/Science-Skill:
+  commit: 2c18a80efc42adfaa77341da6735c379950b2c2e
+  licence: MIT
+  checked: 2026-12-28
+  note: vendored inside skills/review-panel/vendor/science-skill, provenance kept in PROVENANCE.md
+  skills:
+    - vendored: skills/review-panel/vendor/science-skill/skills/experiment-integrity
+      path: skills/experiment-integrity
+      files: 4
+    - vendored: skills/review-panel/vendor/science-skill/skills/mock-review
+      path: skills/mock-review
+      files: 4
+    - vendored: skills/review-panel/vendor/science-skill/skills/novelty-audit
+      path: skills/novelty-audit
+      files: 3
+    - vendored: skills/review-panel/vendor/science-skill/lib/README.md
+      path: lib/README.md
+      files: 1
+    - vendored: skills/review-panel/vendor/science-skill/lib/docxutil.py
+      path: lib/docxutil.py
+      files: 1
+    - vendored: skills/review-panel/vendor/science-skill/lib/findings.py
+      path: lib/findings.py
+      files: 1
+    - vendored: skills/review-panel/vendor/science-skill/lib/scholarly.py
+      path: lib/scholarly.py
+      files: 1
+    - vendored: skills/review-panel/vendor/science-skill/lib/texutil.py
+      path: lib/texutil.py
+      files: 1
+
+Lambenthan/mixed-methods-instrument-design @ 4da17b48e6ab:
+  commit: 4da17b48e6ab
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/mixed-methods-instrument-design
+      path: .
+      files: 88
+
+brycewang-stanford/AER-Skills @ 99e1672550a3:
+  commit: 99e1672550a3
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/aer-identification
+      path: skills/aer-identification
+      files: 5
+    - vendored: skills/aer-replication
+      path: skills/aer-replication
+      files: 5
+    - vendored: skills/aer-robustness
+      path: skills/aer-robustness
+      files: 5
+
+keemanxp/thematic-analysis-skill @ b4f30e32bdd5:
+  commit: b4f30e32bdd5
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/thematic-analysis
+      path: thematic-analysis
+      files: 9
+
+pedrohcgs/claude-code-my-workflow @ fe7077463c06:
+  commit: fe7077463c06
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/replication-package
+      path: .claude/skills/replication-package
+      files: 3
+
+questionpunk/research-skills @ 668a5d0755ad:
+  commit: 668a5d0755ad
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/likert-analysis
+      path: skills/likert-analysis
+      files: 13
+    - vendored: skills/maxdiff-design
+      path: skills/maxdiff-design
+      files: 23
+    - vendored: skills/survey-bias-check
+      path: skills/survey-bias-check
+      files: 23
+    - vendored: skills/survey-sample-size
+      path: skills/survey-sample-size
+      files: 10
+    - vendored: skills/survey-weighting
+      path: skills/survey-weighting
+      files: 15
+
+smirik/psy-qm-skills @ fb1474734255:
+  commit: fb1474734255
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/codebook-construct
+      path: skills/codebook-construct
+      files: 12
+    - vendored: skills/irr-report
+      path: skills/irr-report
+      files: 13
+    - vendored: skills/saturation-assess
+      path: skills/saturation-assess
+      files: 13
+
+sshtomar/claude-code-skills-social-science @ cedc827e2ade:
+  commit: cedc827e2ade
+  licence: MIT
+  checked: 2026-12-28
+  skills:
+    - vendored: skills/difference-in-differences
+      path: skills/difference-in-differences
+      files: 5
+    - vendored: skills/rct-core-design
+      path: skills/rct-core-design
+      files: 3
+    - vendored: skills/rct-data-analysis
+      path: skills/rct-data-analysis
+      files: 3
+    - vendored: skills/rct-ethics-registration
+      path: skills/rct-ethics-registration
+      files: 3
+    - vendored: skills/rct-power-calculations
+      path: skills/rct-power-calculations
+      files: 3
+    - vendored: skills/rct-randomization
+      path: skills/rct-randomization
+      files: 3
+

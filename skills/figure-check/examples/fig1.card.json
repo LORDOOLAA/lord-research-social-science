@@ -1,0 +1,13 @@
+{
+  "figure": "fig1.svg",
+  "placed_width_in": 3.3,
+  "kind": "line",
+  "axes": {"x": {"label": "Epoch", "unit": ""}, "y": {"label": "Accuracy (%)", "unit": "%"}},
+  "scale": {"y_min": 60, "y_max": 80, "log_y": false, "twin_axis": false},
+  "error_bars": {"type": "sd", "definition": "standard deviation over 5 seeds", "n": 5},
+  "significance": {"test": "Welch t-test", "correction": "Holm", "alpha": 0.05},
+  "caption": "Figure 1. Accuracy rises over training and plateaus after 30 epochs (mean of 5 seeds; band is s.d.).",
+  "source": {"file": "results.csv", "x": "model", "y": "accuracy", "group": "model"},
+  "palette": ["#1b6ca8", "#f0c808"],
+  "plotted": [{"label": "ours", "y": [74.1]}]
+}

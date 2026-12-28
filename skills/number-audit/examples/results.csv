@@ -1,0 +1,3 @@
+model,accuracy,ece,seeds
+baseline,71.2,0.091,5
+ours,74.1,0.047,5

@@ -1,0 +1,1435 @@
+{
+  "repository": "lord-research-social-science",
+  "core_commit": "d67fd6b866dce621627515ed32f5d143d8ca2208",
+  "field_upstream": {
+    "repository": "K-Dense-AI/scientific-agent-skills",
+    "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
+    "licence": "MIT"
+  },
+  "generated": "2026-12-28",
+  "counts": {
+    "total": 148,
+    "lifecycle": 128,
+    "field": 20
+  },
+  "how_to_read": "One entry per skill. stage is where it sits in the pipeline; input is what it needs to start; hands is the artefact the next stage consumes; cannot is the boundary, stated so a router does not use it for the wrong job. Descriptions are the skill's own frontmatter; input, hands and cannot are written by hand because the frontmatter does not carry them.",
+  "stages": [
+    "envelope",
+    "question",
+    "prior-art",
+    "citation",
+    "design",
+    "run",
+    "analysis",
+    "write",
+    "review",
+    "ship",
+    "domain",
+    "meta"
+  ],
+  "skills": [
+    {
+      "name": "capability-profile",
+      "path": "skills/capability-profile",
+      "stage": "envelope",
+      "what": "Write down what the researcher actually has before anything is planned: compute (which GPUs, how much VRAM, how many, how many bookable hours, cloud budget), instruments and lab equipment by name, software and licences, ...",
+      "input": "nothing yet, just the researcher",
+      "hands": "capabilities.yaml, the route and the depth tier",
+      "cannot": "does not plan the study; a plan that needs what is not in the profile is refused"
+    },
+    {
+      "name": "grant-writing",
+      "path": "skills/grant-writing",
+      "stage": "question",
+      "what": "Write and check a research proposal: aims that each carry a hypothesis, an approach and a deliverable, a fit argument for the funder, a budget that matches the work, and the reviewer objections answered before they are r...",
+      "input": "an aim and a funder's call",
+      "hands": "aims, budget and compliance text",
+      "cannot": "does not submit to the funder"
+    },
+    {
+      "name": "human-expertise",
+      "path": "skills/human-expertise",
+      "stage": "question",
+      "what": "Practical guidance for choosing research questions, locating mechanisms, designing controls, tuning interventions, evaluating model answers and diagnosing training failures.",
+      "input": "a decision you cannot make alone",
+      "hands": "the exact question to put to a human expert",
+      "cannot": "does not substitute for the expert"
+    },
+    {
+      "name": "hypothesis-generation",
+      "path": "skills/hypothesis-generation",
+      "stage": "question",
+      "what": "Formulates evidence-bounded scientific questions, candidate hypotheses, rival explanations, causal or associational claims, discriminating predictions, measurements, and preregistration-ready analysis plans.",
+      "input": "an area or a hunch",
+      "hands": "falsifiable hypotheses with predictions and measurements",
+      "cannot": "does not test anything"
+    },
+    {
+      "name": "idea-posterior",
+      "path": "skills/idea-posterior",
+      "stage": "question",
+      "what": "Assess the scientific merit of a research idea from verified evidence.",
+      "input": "a candidate idea and evidence",
+      "hands": "a merit judgement with its evidence trail",
+      "cannot": "does not invent evidence for a thin idea"
+    },
+    {
+      "name": "interview-me",
+      "path": "skills/interview-me",
+      "stage": "question",
+      "what": "Interactive interview that formalizes a fuzzy research idea into a structured spec (RQ, hypotheses, identification, data needs, empirical strategy).",
+      "input": "a fuzzy idea or area",
+      "hands": "a structured spec: question, hypotheses, data needs",
+      "cannot": "does not check whether the question is already answered"
+    },
+    {
+      "name": "model-consultation",
+      "path": "skills/model-consultation",
+      "stage": "question",
+      "what": "Discuss research with other AI models when your own reasoning may be incomplete, one-sided, or uncertain.",
+      "input": "a draft or a plan",
+      "hands": "a second model's critique with its disagreements kept",
+      "cannot": "does not overrule your evidence"
+    },
+    {
+      "name": "research-question-audit",
+      "path": "skills/research-question-audit",
+      "stage": "question",
+      "what": "Audit whether a research plan, experiment, model, dataset, evaluation, or scientific claim remains aligned with the governing research question and frozen protocol.",
+      "input": "a plan or claim",
+      "hands": "a report on whether the work still serves the question",
+      "cannot": "does not rewrite the question for you"
+    },
+    {
+      "name": "scientific-brainstorming",
+      "path": "skills/scientific-brainstorming",
+      "stage": "question",
+      "what": "Facilitates evidence-aware scientific ideation with independent generation, structured discussion, explicit assumptions, transparent evaluation, adversarial review, and decision logs.",
+      "input": "an area and constraints",
+      "hands": "ranked candidate directions with assumptions stated",
+      "cannot": "does not rank by novelty against the literature"
+    },
+    {
+      "name": "check-originality",
+      "path": "skills/check-originality",
+      "stage": "prior-art",
+      "what": "Checks a draft for plagiarism, self-plagiarism, text recycling, and uncited near-quotes using several detection methods, and reports overlapping passages so the author can fix them before reviewers or an integrity check ...",
+      "input": "a draft",
+      "hands": "overlap and recycling findings with locations",
+      "cannot": "does not judge scientific novelty"
+    },
+    {
+      "name": "citation-management",
+      "path": "skills/citation-management",
+      "stage": "prior-art",
+      "what": "Comprehensive citation management for academic research.",
+      "input": "search terms or a library",
+      "hands": "validated metadata and a clean bibliography",
+      "cannot": "does not decide what to cite"
+    },
+    {
+      "name": "citation-network-builder",
+      "path": "skills/citation-network-builder",
+      "stage": "prior-art",
+      "what": "Build and analyze citation networks from academic reference data",
+      "input": "seed papers",
+      "hands": "a citation graph and clusters",
+      "cannot": "does not read the papers it links"
+    },
+    {
+      "name": "daily-papers",
+      "path": "skills/daily-papers",
+      "stage": "prior-art",
+      "what": "Recommend today’s papers or papers from the past N days/week; run discovery, review, and priority-paper notes.",
+      "input": "a field and a date window",
+      "hands": "ranked recent papers with reading priorities",
+      "cannot": "does not read the full text"
+    },
+    {
+      "name": "daily-papers-fetch",
+      "path": "skills/daily-papers-fetch",
+      "stage": "prior-art",
+      "what": "Fetch, rank, and enrich recent arXiv and Hugging Face papers.",
+      "input": "a date window",
+      "hands": "fetched and enriched arXiv and HF papers",
+      "cannot": "does not judge quality"
+    },
+    {
+      "name": "daily-papers-notes",
+      "path": "skills/daily-papers-notes",
+      "stage": "prior-art",
+      "what": "Generate full notes for must-read recommendations, maintain concepts, and backfill links.",
+      "input": "recommended papers",
+      "hands": "full paper notes and concept links",
+      "cannot": "does not verify the paper's claims"
+    },
+    {
+      "name": "daily-papers-review",
+      "path": "skills/daily-papers-review",
+      "stage": "prior-art",
+      "what": "Review fetched papers and write evidence-based recommendations with reading priorities.",
+      "input": "fetched papers",
+      "hands": "evidence-based recommendations",
+      "cannot": "does not write notes"
+    },
+    {
+      "name": "draft-related-work",
+      "path": "skills/draft-related-work",
+      "stage": "prior-art",
+      "what": "Drafts or rewrites a Related Work / prior work section positioned against actually-retrieved papers — derives the REQUIRED clusters from the paper's own claimed scope (not just whatever was retrieved), clusters prior wor...",
+      "input": "your contribution and the literature",
+      "hands": "a related-work section that positions the work",
+      "cannot": "does not police citation accuracy"
+    },
+    {
+      "name": "information-retrieval",
+      "path": "skills/information-retrieval",
+      "stage": "prior-art",
+      "what": "Fill gaps in your knowledge or current context by finding and obtaining external information from papers, blogs, GitHub projects, documentation, and other web pages.",
+      "input": "a query",
+      "hands": "ranked sources with retrieval provenance",
+      "cannot": "does not assess source quality"
+    },
+    {
+      "name": "literature-research",
+      "path": "skills/literature-research",
+      "stage": "prior-art",
+      "what": "Use when the user wants to find related work, survey a research area, run a literature gap analysis, or discover open-source implementations.",
+      "input": "a topic",
+      "hands": "related work, gaps and implementation pointers",
+      "cannot": "does not verify that a cited paper exists"
+    },
+    {
+      "name": "literature-review",
+      "path": "skills/literature-review",
+      "stage": "prior-art",
+      "what": "Conducts systematic, scoping, and narrative literature reviews using PubMed, arXiv, bioRxiv, Semantic Scholar, and other appropriate sources.",
+      "input": "a question and databases",
+      "hands": "a synthesised review with sources",
+      "cannot": "does not run a PRISMA-grade screen"
+    },
+    {
+      "name": "mineru",
+      "path": "skills/mineru",
+      "stage": "prior-art",
+      "what": "An AI-Native skill for parsing PDF / Office / image files into Markdown with MinerU — a fast, zero-config document parser for AI agents.",
+      "input": "a PDF",
+      "hands": "extracted structure and text",
+      "cannot": "does not interpret the paper"
+    },
+    {
+      "name": "nature-paper-card",
+      "path": "skills/nature-paper-card",
+      "stage": "prior-art",
+      "what": "Build a structured deep-reading Paper Card for one scientific paper, analysing methods, experiment-to-claim evidence, limitations, and research ideas.",
+      "input": "one paper",
+      "hands": "a paper card: methods, evidence, limits",
+      "cannot": "does not grade the venue"
+    },
+    {
+      "name": "novelty-duplication-advisory",
+      "path": "skills/novelty-duplication-advisory",
+      "stage": "prior-art",
+      "what": "MEMO-ONLY prior-work overlap advisory: surfaces the two ADVISORY taxonomy signals neither a tool nor a model can decide from the paper alone — ADV-TRIVIAL-COMBINATION (standard A+B+C / 缝合 stapling) and ADV-DUPLICATE-PUBL...",
+      "input": "a draft and prior work",
+      "hands": "advisory overlap signals, memo only",
+      "cannot": "never decides novelty for you"
+    },
+    {
+      "name": "obsidian-literature-workflow",
+      "path": "skills/obsidian-literature-workflow",
+      "stage": "prior-art",
+      "what": "Use this skill for project-scoped literature review built on Sources/Papers, with synthesis landing in Knowledge, writing handoff in Writing, and the default literature canvas under Maps/literature.canvas.",
+      "input": "a vault and papers",
+      "hands": "linked literature notes",
+      "cannot": "does not search external databases"
+    },
+    {
+      "name": "paper-reader",
+      "path": "skills/paper-reader",
+      "stage": "prior-art",
+      "what": "Read academic papers from a bare arXiv abs/pdf/html URL, a PDF, a paper title, or Zotero.",
+      "input": "a paper URL, PDF or title",
+      "hands": "a structured read of the paper",
+      "cannot": "does not check the paper's statistics"
+    },
+    {
+      "name": "pdf",
+      "path": "skills/pdf",
+      "stage": "prior-art",
+      "what": "Use this skill whenever the user wants to do anything with PDF files.",
+      "input": "a PDF file",
+      "hands": "text, pages and form fields",
+      "cannot": "does not judge content"
+    },
+    {
+      "name": "reading-agent",
+      "path": "skills/reading-agent",
+      "stage": "prior-art",
+      "what": "Create structured reading notes for academic papers.",
+      "input": "a paper or a set of papers",
+      "hands": "a structured summary you can audit",
+      "cannot": "does not verify the numbers"
+    },
+    {
+      "name": "research-gap-finder",
+      "path": "skills/research-gap-finder",
+      "stage": "prior-art",
+      "what": "analyze topic coverage, bottlenecks, controversies, and plausible research gaps when the input includes a research topic, a set of papers, or the user's early ideas and the user needs a grounded gap analysis, problem fra...",
+      "input": "a field and recent papers",
+      "hands": "open gaps with the evidence they rest on",
+      "cannot": "does not promise a gap is still open"
+    },
+    {
+      "name": "retrieving-pdfs",
+      "path": "skills/retrieving-pdfs",
+      "stage": "prior-art",
+      "what": "Use when PDFs must be found and attached to Zotero items — planning retrieval with the user, then running the API cascade, paid OpenAlex, the browser or Connector pass, or manual downloads, and diagnosing items still wit...",
+      "input": "Zotero items",
+      "hands": "PDFs attached to the right items",
+      "cannot": "does not pay for access"
+    },
+    {
+      "name": "systematic-review",
+      "path": "skills/systematic-review",
+      "stage": "prior-art",
+      "what": "Use when running a full systematic literature review (SLR) — PRISMA-style search, screening, coding, and export.",
+      "input": "a review protocol",
+      "hands": "PRISMA search, screening and coding records",
+      "cannot": "does not replace a second human screener"
+    },
+    {
+      "name": "verify-citations",
+      "path": "skills/verify-citations",
+      "stage": "prior-art",
+      "what": "Verifies every citation in a BibTeX .bib file against Crossref, DBLP, Semantic Scholar, and arXiv to catch hallucinated, fabricated, or incorrect references before reviewers do.",
+      "input": "a manuscript and references",
+      "hands": "each citation checked against its source",
+      "cannot": "does not fix the bibliography format"
+    },
+    {
+      "name": "zotero-obsidian-bridge",
+      "path": "skills/zotero-obsidian-bridge",
+      "stage": "prior-art",
+      "what": "Use this skill when Zotero is the literature source of truth and the project KB should receive source notes under Sources/Papers plus project-linked synthesis in Knowledge and Writing.",
+      "input": "Zotero items and a vault",
+      "hands": "notes linked both ways",
+      "cannot": "does not summarise the papers"
+    },
+    {
+      "name": "zotero-operations",
+      "path": "skills/zotero-operations",
+      "stage": "prior-art",
+      "what": "Use when the user asks to work with a Zotero library — adding abstracts, enriching metadata, importing items, deduplicating, fixing BBT (Better BibTeX) citation keys, or writing child notes.",
+      "input": "a Zotero library",
+      "hands": "organised items, collections and tags",
+      "cannot": "does not read the PDFs"
+    },
+    {
+      "name": "citation-audit",
+      "path": "skills/citation-audit",
+      "stage": "citation",
+      "what": "Audits reference lists and in-text citations against Crossref, DataCite, PubMed, OpenAlex, arXiv and other sources.",
+      "input": "a manuscript and its bibliography",
+      "hands": "every citation checked against the source",
+      "cannot": "does not fix the prose around it"
+    },
+    {
+      "name": "citation-forensics",
+      "path": "skills/citation-forensics",
+      "stage": "citation",
+      "what": "Citation-integrity forensics: is every reference real, correctly attributed, and used in a context the cited work actually supports?",
+      "input": "a bibliography",
+      "hands": "fabricated or mismatched references, with evidence",
+      "cannot": "does not search paywalled full text"
+    },
+    {
+      "name": "dataset-curation",
+      "path": "skills/dataset-curation",
+      "stage": "design",
+      "what": "Use when the user wants to analyze dataset bias, create stratified samples, evaluate fairness, or plan dataset collection.",
+      "input": "raw data",
+      "hands": "a documented, versioned dataset",
+      "cannot": "does not obtain ethics approval"
+    },
+    {
+      "name": "design-of-experiments",
+      "path": "skills/design-of-experiments",
+      "stage": "design",
+      "what": "Expert guidance for Design of Experiments (DOE) in Python - interactive goal-driven design selection, classical DOE (factorial, response surface, screening), Bayesian optimization with Gaussian processes, model-driven op...",
+      "input": "factors and budget",
+      "hands": "randomised, blocked runs",
+      "cannot": "does not run them"
+    },
+    {
+      "name": "ethics-review",
+      "path": "skills/ethics-review",
+      "stage": "design",
+      "what": "You must use this when identifying ethical risks, ensuring participant privacy, or preparing IRB applications.",
+      "input": "a study plan",
+      "hands": "ethics risks, consent and approval route",
+      "cannot": "does not grant approval"
+    },
+    {
+      "name": "experimental-design",
+      "path": "skills/experimental-design",
+      "stage": "design",
+      "what": "Designs experiments and studies BEFORE data is collected — choosing a design, randomizing, blocking, and laying out treatment combinations so results are interpretable.",
+      "input": "a hypothesis and constraints",
+      "hands": "a design that can falsify it",
+      "cannot": "does not collect the data"
+    },
+    {
+      "name": "generate-codebook",
+      "path": "skills/generate-codebook",
+      "stage": "design",
+      "what": "Use when a tabular dataset (CSV, Excel, Parquet, Stata, SAS) needs a data dictionary.",
+      "input": "variables and data",
+      "hands": "a codebook with definitions and levels",
+      "cannot": "does not code the data"
+    },
+    {
+      "name": "metric-choice",
+      "path": "skills/metric-choice",
+      "stage": "design",
+      "what": "Choose the primary metric before the first run: what it measures, how it is computed, when it saturates, how it can be gamed, and what a difference on it would actually mean.",
+      "input": "a question and a task",
+      "hands": "one primary metric and why the others lose",
+      "cannot": "does not compute the metric"
+    },
+    {
+      "name": "power-analysis",
+      "path": "skills/power-analysis",
+      "stage": "design",
+      "what": "Compute statistical power, required sample size, and minimum detectable effect (MDE) for a study design, then write a registry-ready power section.",
+      "input": "an effect size and a design",
+      "hands": "the sample size needed",
+      "cannot": "does not find the effect size for you"
+    },
+    {
+      "name": "preregister",
+      "path": "skills/preregister",
+      "stage": "design",
+      "what": "Draft a structured preregistration document (OSF, AsPredicted, or AEA RCT Registry style) from a research spec or free-form study description.",
+      "input": "a design and a metric",
+      "hands": "a timestamped preregistration",
+      "cannot": "does not enforce it afterwards"
+    },
+    {
+      "name": "project-timeline",
+      "path": "skills/project-timeline",
+      "stage": "design",
+      "what": "Build and track a research schedule from the tasks that actually gate each other and the people who have to do them: dependencies, one task at a time per owner, the critical sequence, the date the project really finishes...",
+      "input": "tasks, dependencies and people",
+      "hands": "a schedule with the critical path",
+      "cannot": "does not know who is actually available"
+    },
+    {
+      "name": "simulation-study",
+      "path": "skills/simulation-study",
+      "stage": "design",
+      "what": "Scaffold and run a reproducible Monte Carlo simulation study in R — a declared assumption regime, a parameterized DGP, an estimator grid, a seeded replication loop, and a summary of bias, RMSE, empirical SE, coverage, si...",
+      "input": "a model and parameters",
+      "hands": "a simulation plan with validity checks",
+      "cannot": "does not validate the model against reality"
+    },
+    {
+      "name": "adversarial-case-builder",
+      "path": "skills/adversarial-case-builder",
+      "stage": "run",
+      "what": "Synthesize the single strongest EVIDENCE-BOUND reviewer case to reject a paper, built ONLY from the evidence ledger (claims.json) + the other auditors' confirmed findings — never free-floating LLM critique.",
+      "input": "a claim",
+      "hands": "the cases that would break it",
+      "cannot": "does not run them"
+    },
+    {
+      "name": "baseline-comparison-audit",
+      "path": "skills/baseline-comparison-audit",
+      "stage": "run",
+      "what": "Audit whether a paper's baseline comparisons are COMPLETE, FAIR, and SIGNIFICANT: a required recent SOTA baseline is missing while 'best/SOTA' is claimed (HP-MISSING-BASELINE); a baseline is undertuned / given less compu...",
+      "input": "a results table",
+      "hands": "whether the comparison is fair",
+      "cannot": "does not rerun baselines"
+    },
+    {
+      "name": "collaboration-and-version-control",
+      "path": "skills/collaboration-and-version-control",
+      "stage": "run",
+      "what": "Set up and audit a research repository so a collaborator, a reviewer or your future self can pick it up: what is tracked, what is ignored, what is secret, who commits, and how the data is versioned.",
+      "input": "a repository",
+      "hands": "branch, review and release hygiene",
+      "cannot": "does not resolve conflicts for you"
+    },
+    {
+      "name": "data-leakage-audit",
+      "path": "skills/data-leakage-audit",
+      "stage": "run",
+      "what": "Audit ML and research pipelines for train-validation-test contamination, temporal and spatial leakage, target leakage, duplicate or group leakage, proxy leakage, preprocessing leakage, oracle information, and evaluation ...",
+      "input": "a pipeline and splits",
+      "hands": "leakage found before the score is trusted",
+      "cannot": "does not fix the split"
+    },
+    {
+      "name": "debug",
+      "path": "skills/debug",
+      "stage": "run",
+      "what": "Evidence-before-action diagnosis of failing ML experiments.",
+      "input": "a failing run",
+      "hands": "the cause, with evidence",
+      "cannot": "does not fix a wrong method"
+    },
+    {
+      "name": "eval-design-forensics",
+      "path": "skills/eval-design-forensics",
+      "stage": "run",
+      "what": "Audit whether a paper's EVALUATION DESIGN actually measures what it claims and whether its reporting is complete — the validity layer family D (experiment-forensics) cannot reach.",
+      "input": "an evaluation",
+      "hands": "whether the eval measures the claim",
+      "cannot": "does not build the eval"
+    },
+    {
+      "name": "experiment-audit",
+      "path": "skills/experiment-audit",
+      "stage": "run",
+      "what": "Independently audit completed research experiments for protocol compliance, reproducibility, split integrity, artifact completeness, metric validity, and claim readiness.",
+      "input": "a run or a plan",
+      "hands": "mismatches between claim and run",
+      "cannot": "does not re-run it"
+    },
+    {
+      "name": "experiment-forensics",
+      "path": "skills/experiment-forensics",
+      "stage": "run",
+      "what": "Audit experiment integrity against the evidence ledger.",
+      "input": "logs and results",
+      "hands": "what actually happened, from the artefacts",
+      "cannot": "does not infer intent"
+    },
+    {
+      "name": "experiment-tracking",
+      "path": "skills/experiment-tracking",
+      "stage": "run",
+      "what": "Primary W&B skill for broad or mixed Weights & Biases work: project overviews, W&B runs and artifacts, Weave traces and evaluations, Reports, Workspaces, Automations, Sweeps, Launch, and Agent Lens.",
+      "input": "runs and metrics",
+      "hands": "a tracked run history",
+      "cannot": "does not interpret the runs"
+    },
+    {
+      "name": "lab-weekly-report-skill",
+      "path": "skills/lab-weekly-report-skill",
+      "stage": "run",
+      "what": "Search accessible agent chat history, verify a lab member's weekly and Gantt-chart progress, and create a natural, author-approved single-file HTML weekly report with learning reflections and optional embedded task image...",
+      "input": "a week of lab work",
+      "hands": "a weekly report",
+      "cannot": "does not evaluate the science"
+    },
+    {
+      "name": "launch",
+      "path": "skills/launch",
+      "stage": "run",
+      "what": "Pre-flight checklist for long-running ML training jobs and GitHub research tracker issue formatting, covering config diff, run naming, path verification, monitoring setup, restart-cleanup, and canonical tracker issue lay...",
+      "input": "a configured experiment",
+      "hands": "a running job with its config recorded",
+      "cannot": "does not decide what to run"
+    },
+    {
+      "name": "nature-experiment-log",
+      "path": "skills/nature-experiment-log",
+      "stage": "run",
+      "what": "标准化实验日志记录——直接上传或读取本地图片、语音和文字，产出带 YAML frontmatter 的 Markdown；可选集成飞书 CLI 与 Obsidian。",
+      "input": "an experiment session",
+      "hands": "a structured experiment log",
+      "cannot": "does not analyse results"
+    },
+    {
+      "name": "pytorch-lightning",
+      "path": "skills/pytorch-lightning",
+      "stage": "run",
+      "what": "Deep learning framework (PyTorch Lightning / lightning package).",
+      "input": "a model and data",
+      "hands": "trained checkpoints with logged runs",
+      "cannot": "no guarantee the split is honest"
+    },
+    {
+      "name": "refactor-research-code",
+      "path": "skills/refactor-research-code",
+      "stage": "run",
+      "what": "Clean research code for public release while preserving reported results.",
+      "input": "working code",
+      "hands": "code that can be re-run and read",
+      "cannot": "does not change results"
+    },
+    {
+      "name": "reproducible-environments",
+      "path": "skills/reproducible-environments",
+      "stage": "run",
+      "what": "Pin Python and system dependencies with conda/mamba, lockfiles (conda-lock, pip-tools, uv), multi-stage Dockerfiles, Apptainer/Singularity for HPC, and nix for hermetic builds.",
+      "input": "code and dependencies",
+      "hands": "a pinned, rebuildable environment",
+      "cannot": "does not test your science"
+    },
+    {
+      "name": "running-cluster-experiments",
+      "path": "skills/running-cluster-experiments",
+      "stage": "run",
+      "what": "Use when planning, budgeting, submitting or resuming a multi-job experiment campaign on a Slurm/HPC cluster — sizing walltime, shaping jobs and arrays, deciding what to submit first, or after a job hit its walltime, prod...",
+      "input": "a job spec",
+      "hands": "cluster jobs with resource requests",
+      "cannot": "does not manage the cluster"
+    },
+    {
+      "name": "setup",
+      "path": "skills/setup",
+      "stage": "run",
+      "what": "30-second auto-detection tour, then optional configuration of notifications, CLI allowlist, research CLAUDE.md rules, and LaTeX environment.",
+      "input": "a machine",
+      "hands": "a working toolchain with versions recorded",
+      "cannot": "does not install licences you do not own"
+    },
+    {
+      "name": "test-research-code",
+      "path": "skills/test-research-code",
+      "stage": "run",
+      "what": "Make research code runnable and repeatable for artifact review by auditing README, dependencies, seeds, entrypoints, data instructions, result commands, and smoke tests with repro_check.py.",
+      "input": "research code",
+      "hands": "tests that catch the silent failures",
+      "cannot": "does not prove correctness"
+    },
+    {
+      "name": "chart-says-so",
+      "path": "skills/chart-says-so",
+      "stage": "analysis",
+      "what": "Check that every word on a chart is earned by its numbers before the chart ships.",
+      "input": "a chart or a figure file",
+      "hands": "whether the chart says what the text claims",
+      "cannot": "does not redraw it"
+    },
+    {
+      "name": "consistency-audit",
+      "path": "skills/consistency-audit",
+      "stage": "analysis",
+      "what": "Flagship intra-paper self-consistency forensics: does the paper contradict ITSELF across abstract/intro/tables/body/appendix, and does the method DESCRIBED match the method EVALUATED?",
+      "input": "a manuscript",
+      "hands": "internal contradictions with locations",
+      "cannot": "does not resolve them"
+    },
+    {
+      "name": "data-analysis",
+      "path": "skills/data-analysis",
+      "stage": "analysis",
+      "what": "End-to-end R data analysis pipeline — exploration → cleaning → regression → publication-ready tables and figures.",
+      "input": "a dataset",
+      "hands": "the analysis with its assumptions",
+      "cannot": "does not clean the data for you"
+    },
+    {
+      "name": "evidence-ledger",
+      "path": "skills/evidence-ledger",
+      "stage": "analysis",
+      "what": "Build the deterministic evidence ledger (artifact_manifest.json + claims.json) that every other Anti-Autoresearch auditor reads.",
+      "input": "claims and sources",
+      "hands": "a claim-to-evidence ledger",
+      "cannot": "does not fill a missing citation"
+    },
+    {
+      "name": "exploratory-data-analysis",
+      "path": "skills/exploratory-data-analysis",
+      "stage": "analysis",
+      "what": "Performs bounded, local exploratory analysis of explicitly supported scientific files.",
+      "input": "a supported data file",
+      "hands": "a profile of the data, bounded",
+      "cannot": "does not test hypotheses"
+    },
+    {
+      "name": "figure-check",
+      "path": "skills/figure-check",
+      "stage": "analysis",
+      "what": "Check a figure and its caption for the things that are silently wrong: missing axis units, a truncated baseline on a bar chart, an unexplained error bar, a caption that claims something the plot does not show, a resoluti...",
+      "input": "a figure and its data",
+      "hands": "placement, axis, and truthfulness errors",
+      "cannot": "does not design the figure"
+    },
+    {
+      "name": "interpret-results",
+      "path": "skills/interpret-results",
+      "stage": "analysis",
+      "what": "Turn a results table into claims of the right size: what the numbers support, what they do not, and what the paper is allowed to say.",
+      "input": "numbers and a hypothesis",
+      "hands": "claims at the strength the numbers support",
+      "cannot": "does not write the paper"
+    },
+    {
+      "name": "mechanism-methods",
+      "path": "skills/mechanism-methods",
+      "stage": "analysis",
+      "what": "Supplement gaps in your detailed, systematic knowledge of mechanistic-interpretability methods.",
+      "input": "a proposed mechanism",
+      "hands": "the experiments that would show it",
+      "cannot": "does not run them"
+    },
+    {
+      "name": "number-audit",
+      "path": "skills/number-audit",
+      "stage": "analysis",
+      "what": "Check every number in a manuscript's abstract, introduction and body against the tables and data files that are supposed to contain it, with file and line for every mismatch.",
+      "input": "a manuscript and its tables",
+      "hands": "every number traced or flagged",
+      "cannot": "does not fix the prose"
+    },
+    {
+      "name": "number-proof",
+      "path": "skills/number-proof",
+      "stage": "analysis",
+      "what": "Check a research paper before submission with paper-proof.",
+      "input": "numbers in text",
+      "hands": "a proof that each number came from somewhere",
+      "cannot": "does not judge importance"
+    },
+    {
+      "name": "open-ended-coding",
+      "path": "skills/open-ended-coding",
+      "stage": "analysis",
+      "what": "Builds a codebook from open-ended survey answers, applies it to every row of a CSV with a definition for every code, counts themes with honest denominators, pulls verbatim quotes with row ids, and checks coder agreement ...",
+      "input": "qualitative text",
+      "hands": "a codebook and coded excerpts",
+      "cannot": "does not measure inter-rater agreement for you"
+    },
+    {
+      "name": "proof-derivation-forensics",
+      "path": "skills/proof-derivation-forensics",
+      "stage": "analysis",
+      "what": "Family-G proof & derivation integrity forensics: does a THIRD PARTY's written proof/derivation actually establish its theorem, or does it skip an obligation, assume its own conclusion, take an invalid step, drift a symbo...",
+      "input": "a proof",
+      "hands": "gaps and unjustified steps",
+      "cannot": "does not prove the theorem"
+    },
+    {
+      "name": "repro-check",
+      "path": "skills/repro-check",
+      "stage": "analysis",
+      "what": "Check whether an artefact can actually be rerun: seeds set and recorded, dependencies pinned, data availability statement true, run instructions that work, no absolute paths, and reported numbers that the code reproduces...",
+      "input": "an artefact set",
+      "hands": "whether the artefact runs from scratch",
+      "cannot": "does not fix the artefact"
+    },
+    {
+      "name": "reproduce",
+      "path": "skills/reproduce",
+      "stage": "analysis",
+      "what": "End-to-end paper reproduction from arxiv URL through smoke runs to replication experiments.",
+      "input": "a paper or a repo",
+      "hands": "a reproduction attempt with a verdict",
+      "cannot": "does not contact the authors"
+    },
+    {
+      "name": "scientific-visualization",
+      "path": "skills/scientific-visualization",
+      "stage": "analysis",
+      "what": "Creates and audits truthful, accessible, publication-ready scientific figures with Matplotlib, Seaborn, or Plotly.",
+      "input": "results",
+      "hands": "publication-ready figures",
+      "cannot": "no truthfulness guarantee"
+    },
+    {
+      "name": "stata-replication",
+      "path": "skills/stata-replication",
+      "stage": "analysis",
+      "what": "End-to-end Stata replication pipeline — scaffolds numbered `.do` files in `scripts/stata/`, executes them via the `stata-mcp` MCP server, captures logs and outputs to `output/`, and produces publication-ready tables (est...",
+      "input": "a replication package",
+      "hands": "a re-run replication with discrepancies",
+      "cannot": "does not obtain the original data"
+    },
+    {
+      "name": "statistical-analysis",
+      "path": "skills/statistical-analysis",
+      "stage": "analysis",
+      "what": "Guided statistical analysis for research data - test selection, assumption checking, effect sizes, power analysis, Bayesian alternatives, and APA-formatted reporting.",
+      "input": "a results table",
+      "hands": "tests, effect sizes and intervals",
+      "cannot": "does not choose your claim"
+    },
+    {
+      "name": "verify-claims",
+      "path": "skills/verify-claims",
+      "stage": "analysis",
+      "what": "Audit load-bearing paper claims against evidence in results, tables, figures, experiments, or citations.",
+      "input": "claims and evidence",
+      "hands": "each claim tied to its evidence",
+      "cannot": "does not write new claims"
+    },
+    {
+      "name": "verify-results",
+      "path": "skills/verify-results",
+      "stage": "analysis",
+      "what": "Check whether reported paper metrics are consistent with outputs from the local code artifact.",
+      "input": "reported results",
+      "hands": "results re-derived from artefacts",
+      "cannot": "does not rerun the whole study"
+    },
+    {
+      "name": "xlsx",
+      "path": "skills/xlsx",
+      "stage": "analysis",
+      "what": "Use this skill any time a spreadsheet file is the primary input or output.",
+      "input": "data or a workbook",
+      "hands": "an edited .xlsx",
+      "cannot": "does not analyse the data"
+    },
+    {
+      "name": "ai-style-impressions",
+      "path": "skills/ai-style-impressions",
+      "stage": "write",
+      "what": "Transparent, itemized impressions of AI-generated WRITING STYLE — the repo's ONLY non-integrity track.",
+      "input": "draft text",
+      "hands": "how the text reads to a reviewer",
+      "cannot": "does not score truthfulness"
+    },
+    {
+      "name": "deslop",
+      "path": "skills/deslop",
+      "stage": "write",
+      "what": "Remove AI writing patterns from prose.",
+      "input": "draft text",
+      "hands": "AI writing patterns removed",
+      "cannot": "does not judge scientific quality"
+    },
+    {
+      "name": "docx",
+      "path": "skills/docx",
+      "stage": "write",
+      "what": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files).",
+      "input": "content or a Word file",
+      "hands": "an edited .docx",
+      "cannot": "does not design the document"
+    },
+    {
+      "name": "econ-writing",
+      "path": "skills/econ-writing",
+      "stage": "write",
+      "what": "Expert economics paper writing assistant synthesizing advice from 50+ top guides by Cochrane, McCloskey, Shapiro, Head, Bellemare, Goldin, Glaeser, Kremer, and other leading economists.",
+      "input": "an economics draft",
+      "hands": "discipline-appropriate prose",
+      "cannot": "does not do the econometrics"
+    },
+    {
+      "name": "latex-tables",
+      "path": "skills/latex-tables",
+      "stage": "write",
+      "what": "Typeset numbers you already have as a publication-quality LaTeX table.",
+      "input": "numbers",
+      "hands": "a LaTeX table that fits and aligns",
+      "cannot": "does not choose the statistics"
+    },
+    {
+      "name": "overflow-repair",
+      "path": "skills/overflow-repair",
+      "stage": "write",
+      "what": "PaperFit overflow repair expertise for LaTeX paper layout.",
+      "input": "text that overflows",
+      "hands": "the overflow found and trimmed",
+      "cannot": "does not decide what matters"
+    },
+    {
+      "name": "paper-check",
+      "path": "skills/paper-check",
+      "stage": "write",
+      "what": "Check a paper against its code, results and citations before submission (numbers, terms, code vs paper, formulas vs code, BibTeX and cited claims via DBLP and Crossref, eval integrity, reviewer checklist and anonymity), ...",
+      "input": "a draft",
+      "hands": "structural and formal problems",
+      "cannot": "does not review the science"
+    },
+    {
+      "name": "paper-profile",
+      "path": "skills/paper-profile",
+      "stage": "write",
+      "what": "- Interactively elicits and stores the author's paper positioning so every other skill in this repo behaves context-awarely.",
+      "input": "a draft",
+      "hands": "a profile of the paper's shape and claims",
+      "cannot": "does not improve it"
+    },
+    {
+      "name": "paper-write",
+      "path": "skills/paper-write",
+      "stage": "write",
+      "what": "Write, structure, revise or audit academic paper text, figures and tables against the writing and figure guides, keep notation consistent, handle CVPR presentation, and set up or fix the LaTeX build (TeX distribution, bi...",
+      "input": "results and notes",
+      "hands": "a full draft",
+      "cannot": "does not check the citations"
+    },
+    {
+      "name": "plain-language-summary",
+      "path": "skills/plain-language-summary",
+      "stage": "write",
+      "what": "Write the version of the paper for people outside the field: what was asked, what was done, what was found, what it does not mean.",
+      "input": "a paper",
+      "hands": "a summary a non-specialist can follow",
+      "cannot": "does not simplify the science away"
+    },
+    {
+      "name": "polish-prose",
+      "path": "skills/polish-prose",
+      "stage": "write",
+      "what": "De-AI-ifies and tightens academic prose without changing any technical claim.",
+      "input": "draft text",
+      "hands": "cleaner prose, meaning intact",
+      "cannot": "does not restructure the argument"
+    },
+    {
+      "name": "polish-tables-figures",
+      "path": "skills/polish-tables-figures",
+      "stage": "write",
+      "what": "Polishes LaTeX tables and figures to publication quality.",
+      "input": "tables and figures",
+      "hands": "publication-ready versions",
+      "cannot": "does not change the data"
+    },
+    {
+      "name": "presentation-signals",
+      "path": "skills/presentation-signals",
+      "stage": "write",
+      "what": "Checkable-ish surface presentation signals a reviewer notices first — duplicate/near-identical tables, leftover pipeline/template strings, too-few or LLM-looking figures, and page-padding.",
+      "input": "a draft",
+      "hands": "signals of how it will be received",
+      "cannot": "does not predict acceptance"
+    },
+    {
+      "name": "refactor-structure",
+      "path": "skills/refactor-structure",
+      "stage": "write",
+      "what": "Diagnoses and fixes a paper's argument architecture and narrative flow, independent of any venue.",
+      "input": "a draft",
+      "hands": "a reordered argument",
+      "cannot": "does not add evidence"
+    },
+    {
+      "name": "scientific-writing",
+      "path": "skills/scientific-writing",
+      "stage": "write",
+      "what": "Drafts, revises, and audits scientific manuscripts or reports with explicit evidence provenance, reporting-guideline coverage, authorship accountability, confidentiality controls, and local consistency checks.",
+      "input": "results and a claim",
+      "hands": "manuscript text with provenance",
+      "cannot": "does not do the analysis"
+    },
+    {
+      "name": "slop-scan",
+      "path": "skills/slop-scan",
+      "stage": "write",
+      "what": "Scan academic prose for AI writing tells and report every hit with file, line, the matched span and a concrete rewrite.",
+      "input": "draft text",
+      "hands": "a list of AI-style tells with locations",
+      "cannot": "does not rewrite them"
+    },
+    {
+      "name": "write-abstract",
+      "path": "skills/write-abstract",
+      "stage": "write",
+      "what": "Writes, rewrites, and lints venue-aware paper abstracts and prepares abstract-registration packages.",
+      "input": "a finished paper",
+      "hands": "an abstract within the venue's limit",
+      "cannot": "does not invent results"
+    },
+    {
+      "name": "01-panel",
+      "path": "skills/review-panel/01-panel",
+      "stage": "review",
+      "what": "Run a referee panel over a finished manuscript.",
+      "input": "a finished draft",
+      "hands": "the panel's agenda and the collected verdict",
+      "cannot": "does not review on its own"
+    },
+    {
+      "name": "02-section-reviewer",
+      "path": "skills/review-panel/02-section-reviewer",
+      "stage": "review",
+      "what": "Review a manuscript section by section, with a concrete checklist of how each section fails.",
+      "input": "a draft",
+      "hands": "a section-by-section report",
+      "cannot": "one seat's view only"
+    },
+    {
+      "name": "03-statistics-reviewer",
+      "path": "skills/review-panel/03-statistics-reviewer",
+      "stage": "review",
+      "what": "Review the statistics of a paper as a methodological referee.",
+      "input": "a draft and results",
+      "hands": "a statistics report",
+      "cannot": "does not redo the analysis"
+    },
+    {
+      "name": "04-novelty-reviewer",
+      "path": "skills/review-panel/04-novelty-reviewer",
+      "stage": "review",
+      "what": "Review whether a paper's contribution is actually new against the closest prior work, and whether it is stated precisely enough to be judged.",
+      "input": "a draft and prior art",
+      "hands": "a novelty report",
+      "cannot": "cannot prove novelty"
+    },
+    {
+      "name": "05-reproducibility-reviewer",
+      "path": "skills/review-panel/05-reproducibility-reviewer",
+      "stage": "review",
+      "what": "Review whether a paper's results can be reproduced by someone who is not the author.",
+      "input": "a draft and artefacts",
+      "hands": "a reproducibility report",
+      "cannot": "does not run the artefact"
+    },
+    {
+      "name": "06-figures-tables-reviewer",
+      "path": "skills/review-panel/06-figures-tables-reviewer",
+      "stage": "review",
+      "what": "Review every figure and table in a paper for whether it supports the sentence that cites it.",
+      "input": "a draft, figures and tables",
+      "hands": "a figures and tables report",
+      "cannot": "does not redraw them"
+    },
+    {
+      "name": "07-citation-reviewer",
+      "path": "skills/review-panel/07-citation-reviewer",
+      "stage": "review",
+      "what": "Verify every reference in a paper and every sentence that cites one.",
+      "input": "a draft and references",
+      "hands": "a citation report",
+      "cannot": "does not judge relevance"
+    },
+    {
+      "name": "08-writing-reviewer",
+      "path": "skills/review-panel/08-writing-reviewer",
+      "stage": "review",
+      "what": "Review the prose of a paper as a referee reads it.",
+      "input": "a draft",
+      "hands": "a writing and clarity report",
+      "cannot": "does not rewrite"
+    },
+    {
+      "name": "09-decision",
+      "path": "skills/review-panel/09-decision",
+      "stage": "review",
+      "what": "Weigh a panel's verified findings and write the verdict the way a referee would.",
+      "input": "eight seat reports",
+      "hands": "one verdict with majors and minors",
+      "cannot": "not a real editor's decision"
+    },
+    {
+      "name": "peer-review",
+      "path": "skills/peer-review",
+      "stage": "review",
+      "what": "Prepares evidence-bounded, constructive peer-review drafts and structured manuscript assessments.",
+      "input": "a manuscript",
+      "hands": "an evidence-bounded review draft",
+      "cannot": "does not decide acceptance"
+    },
+    {
+      "name": "rehearse-qa",
+      "path": "skills/rehearse-qa",
+      "stage": "review",
+      "what": "Simulated-audience Q&A rehearsal for conference talks, thesis defenses, job talks, and poster sessions.",
+      "input": "a talk and its claims",
+      "hands": "rehearsed answers to hostile questions",
+      "cannot": "does not know the audience"
+    },
+    {
+      "name": "simulate-reviewers",
+      "path": "skills/simulate-reviewers",
+      "stage": "review",
+      "what": "Venue-calibrated peer-review simulation.",
+      "input": "a draft",
+      "hands": "how specific reviewer types will attack it",
+      "cannot": "does not replace real review"
+    },
+    {
+      "name": "triage-reviews",
+      "path": "skills/triage-reviews",
+      "stage": "review",
+      "what": "Turns raw peer reviews into a prioritized triage matrix before any rebuttal is written.",
+      "input": "real reviews",
+      "hands": "majors, minors and what to answer",
+      "cannot": "does not write the rebuttal"
+    },
+    {
+      "name": "write-rebuttal",
+      "path": "skills/write-rebuttal",
+      "stage": "review",
+      "what": "Drafts peer-review rebuttals and author responses in the three real venue formats - (a) strict one-page LaTeX rebuttal PDFs (CVPR-style), (b) OpenReview threaded per-review replies under 10,000-character budgets (NeurIPS...",
+      "input": "reviews and a draft",
+      "hands": "a point-by-point response",
+      "cannot": "does not promise changes you will not make"
+    },
+    {
+      "name": "anonymize-paper",
+      "path": "skills/anonymize-paper",
+      "stage": "ship",
+      "what": "Deep anonymization sweep for double-blind paper submissions, plus clean de-anonymization for camera-ready.",
+      "input": "a draft",
+      "hands": "an anonymised submission",
+      "cannot": "does not guarantee double-blind compliance"
+    },
+    {
+      "name": "fit-page-limit",
+      "path": "skills/fit-page-limit",
+      "stage": "ship",
+      "what": "- Helps a paper hit its target length: recommends exactly what to compress when it is over the page limit, or what to add with substance when it is too short.",
+      "input": "a draft and a limit",
+      "hands": "text that fits without losing claims",
+      "cannot": "does not cut evidence silently"
+    },
+    {
+      "name": "latex-posters",
+      "path": "skills/latex-posters",
+      "stage": "ship",
+      "what": "Creates research posters in LaTeX using beamerposter, tikzposter, or baposter.",
+      "input": "content",
+      "hands": "a LaTeX poster",
+      "cannot": "does not fit a venue's size by itself"
+    },
+    {
+      "name": "parse-cfp",
+      "path": "skills/parse-cfp",
+      "stage": "ship",
+      "what": "Parses a conference Call for Papers (CFP) URL into a machine-checkable requirements card - deadlines with timezone (AoE vs local), per-track page limits including/excluding references, single/double/triple-blind level, e...",
+      "input": "a call for papers",
+      "hands": "deadlines, limits and requirements extracted",
+      "cannot": "does not judge fit"
+    },
+    {
+      "name": "pptx",
+      "path": "skills/pptx",
+      "stage": "ship",
+      "what": "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both.",
+      "input": "content or a deck",
+      "hands": "an edited .pptx",
+      "cannot": "does not choose the story"
+    },
+    {
+      "name": "preflight",
+      "path": "skills/preflight",
+      "stage": "ship",
+      "what": "Run every mechanical checker in this layer over one project and print a single verdict: what passed, what needs fixing, and what must be resolved before submission.",
+      "input": "a submission",
+      "hands": "desk-reject risks caught before sending",
+      "cannot": "does not submit"
+    },
+    {
+      "name": "preflight-check",
+      "path": "skills/preflight-check",
+      "stage": "ship",
+      "what": "Deterministic desk-reject preflight linter for LaTeX paper submissions.",
+      "input": "a submission package",
+      "hands": "a checklist verdict",
+      "cannot": "does not fix the package"
+    },
+    {
+      "name": "prepare-artifacts",
+      "path": "skills/prepare-artifacts",
+      "stage": "ship",
+      "what": "Prepares a reproducibility artifact (code/data) for submission and badging.",
+      "input": "code and data",
+      "hands": "a released artefact package",
+      "cannot": "does not host it for you"
+    },
+    {
+      "name": "prepare-camera-ready",
+      "path": "skills/prepare-camera-ready",
+      "stage": "ship",
+      "what": "Step-by-step camera-ready prep for accepted papers — the error-prone final stage before publication.",
+      "input": "an accepted paper",
+      "hands": "a camera-ready package",
+      "cannot": "does not sign the copyright form"
+    },
+    {
+      "name": "scientific-slides",
+      "path": "skills/scientific-slides",
+      "stage": "ship",
+      "what": "Builds slide decks and presentations for research talks.",
+      "input": "content",
+      "hands": "a slide deck",
+      "cannot": "does not choose what to cut"
+    },
+    {
+      "name": "select-venue",
+      "path": "skills/select-venue",
+      "stage": "ship",
+      "what": "Builds a ranked venue shortlist for a research paper.",
+      "input": "a paper and a deadline",
+      "hands": "a ranked venue list with fit reasons",
+      "cannot": "does not submit"
+    },
+    {
+      "name": "tailor-to-venue",
+      "path": "skills/tailor-to-venue",
+      "stage": "ship",
+      "what": "Diffs a paper draft against a machine-readable venue profile and produces a four-part tailoring plan - contribution reframing for the chosen track (research vs applications/industry vs demo vs short/vision), a page-budge...",
+      "input": "a draft and a venue",
+      "hands": "the draft reshaped to that venue",
+      "cannot": "does not change the results"
+    },
+    {
+      "name": "talk-builder",
+      "path": "skills/talk-builder",
+      "stage": "ship",
+      "what": "Turn a paper (or several, a thesis, a body of work) into an academic talk — outline, per-slide content, speaker notes, opening hook, single take-home message, backup slides for Q&A, rehearsal plan.",
+      "input": "a paper",
+      "hands": "a talk with its argument arc",
+      "cannot": "does not design slides"
+    },
+    {
+      "name": "write-talk-script",
+      "path": "skills/write-talk-script",
+      "stage": "ship",
+      "what": "Writes a timed, word-budgeted speaker script for an exact conference-talk slot (e.g.",
+      "input": "a talk outline",
+      "hands": "a spoken script",
+      "cannot": "does not time the talk for you"
+    },
+    {
+      "name": "aer-identification",
+      "path": "skills/aer-identification",
+      "stage": "domain",
+      "what": "Use when selecting, implementing, or stress-testing the causal identification strategy for an empirical economics manuscript — difference-in-differences (including staggered designs), instrumental variables (including weak-IV-robust inference), regression discontinuity, synthetic control, or shift-s",
+      "input": "an empirical question and available data",
+      "hands": "a defended identification strategy with its threats named",
+      "cannot": "does not estimate the model"
+    },
+    {
+      "name": "aer-replication",
+      "path": "skills/aer-replication",
+      "stage": "domain",
+      "what": "Use when assembling the AEA Data and Code Availability deposit for an AER, AER:Insights, or AEJ acceptance, writing the README, or auditing a replication package before the AEA Data Editor review. Implements the current AEA policy, including the February 2026 Data and Code Availability Policy.",
+      "input": "code, data and a claim",
+      "hands": "a replication package that reruns to the published numbers",
+      "cannot": "does not obtain restricted data"
+    },
+    {
+      "name": "aer-robustness",
+      "path": "skills/aer-robustness",
+      "stage": "domain",
+      "what": "Use when the main empirical results exist but the manuscript lacks the robustness, heterogeneity, mechanism, and placebo checks that AER referees will demand. Apply after aer-identification and before aer-introduction so that the value-added paragraph can reference these tests.",
+      "input": "a baseline estimate",
+      "hands": "a robustness plan and its results table",
+      "cannot": "does not rescue a design that has no identifying variation"
+    },
+    {
+      "name": "codebook-construct",
+      "path": "skills/codebook-construct",
+      "stage": "domain",
+      "what": "Drafts or normalizes a qualitative-research codebook for content analysis, in any of three modes. Use deductive mode to derive codes from a theoretical framework (directed content analysis, Hsieh & Shannon 2005), inductive mode to derive codes from raw empirical material such as interviews, narrativ",
+      "input": "a construct and its indicators",
+      "hands": "a codebook with definitions and coding rules",
+      "cannot": "does not code the data"
+    },
+    {
+      "name": "difference-in-differences",
+      "path": "skills/difference-in-differences",
+      "stage": "domain",
+      "what": "Causal inference with treatment/control groups over time. Use when user mentions: treatment effects, policy evaluation, pre/post comparison, parallel trends, DID, DiD, difference in differences, natural experiment, quasi-experimental.",
+      "input": "panel data with a treatment timing",
+      "hands": "an event-study or TWFE estimate with its assumptions stated",
+      "cannot": "does not fix staggered adoption on its own; check the estimator against the design"
+    },
+    {
+      "name": "irr-report",
+      "path": "skills/irr-report",
+      "stage": "domain",
+      "what": "Computes inter-rater reliability metrics (percent agreement, Cohen's κ, Krippendorff's α with bootstrap CI) from two or more coders' coding CSVs and generates a markdown report with per-code reliability, disagreement typology, and concrete recommendations. Use this skill after codebook-apply has pro",
+      "input": "two or more coders' coding",
+      "hands": "an agreement statistic with its interpretation",
+      "cannot": "does not adjudicate disagreements"
+    },
+    {
+      "name": "likert-analysis",
+      "path": "skills/likert-analysis",
+      "stage": "domain",
+      "what": "Analyzes Likert and other rating-scale items from a CSV: full distributions, top-2 and bottom-2 box with Wilson intervals, medians and means with guidance on which to lead with, a diverging stacked bar table, reverse-coded item detection, Cronbach's alpha with a Feldt interval and alpha-if-item-dele",
+      "input": "Likert item responses",
+      "hands": "ordinal-appropriate summaries and tests",
+      "cannot": "does not turn ordinal data into interval data silently"
+    },
+    {
+      "name": "maxdiff-design",
+      "path": "skills/maxdiff-design",
+      "stage": "domain",
+      "what": "Builds or checks a balanced MaxDiff (best-worst scaling) experimental design: items per set, sets per respondent and versions, exact BIBDs from cyclic, affine-plane and complete constructions or a balanced search otherwise, with checks on item frequency, pair frequency, position balance and connecti",
+      "input": "a set of items to rank",
+      "hands": "a best-worst design and its analysis plan",
+      "cannot": "does not field the survey"
+    },
+    {
+      "name": "mixed-methods-instrument-design",
+      "path": "skills/mixed-methods-instrument-design",
+      "stage": "domain",
+      "what": "基于同一项研究的研究目的、研究问题、理论框架与人群设计，协同产出彼此对齐的量化问卷/调查表和质性访谈提纲时使用；也可在用户明确要求时把经审核的问卷创建为问卷星未发布草稿并继续管理。触发信号包括“问卷和访谈一起设计”“根据研究思路同步出调查问卷与访谈提纲”“混合方法研究工具”“不同人群分别做问卷和访谈”“推送到问卷星”“创建在线问卷”“survey + interview guide”“convergent / explanatory sequential / exploratory sequential mixed methods instruments”。适用于社会科学、管理、教育、公共政策",
+      "input": "a research question",
+      "hands": "a survey and an interview guide mapped to it",
+      "cannot": "does not pilot the instrument"
+    },
+    {
+      "name": "rct-core-design",
+      "path": "skills/rct-core-design",
+      "stage": "domain",
+      "what": "Design randomized controlled trials for causal inference. Use when user mentions: randomized evaluation, RCT, field experiment, randomized experiment, treatment assignment, causal impact, experimental design, control group, intervention evaluation.",
+      "input": "a treatment, a population and an outcome",
+      "hands": "a trial design with arms, endpoints and analysis plan",
+      "cannot": "does not run the trial or the randomisation"
+    },
+    {
+      "name": "rct-data-analysis",
+      "path": "skills/rct-data-analysis",
+      "stage": "domain",
+      "what": "Analyze data from randomized controlled trials. Use when user mentions: treatment effects, ITT analysis, LATE, TOT, compliance analysis, attrition, balance checks, heterogeneous effects, RCT results, experimental analysis.",
+      "input": "trial data and a pre-registered specification",
+      "hands": "the pre-specified estimate and its uncertainty",
+      "cannot": "does not choose the specification after seeing the data"
+    },
+    {
+      "name": "rct-ethics-registration",
+      "path": "skills/rct-ethics-registration",
+      "stage": "domain",
+      "what": "Handle ethical requirements, IRB approval, trial registration, and pre-analysis plans for RCTs. Use when user mentions: research ethics, IRB, informed consent, trial registration, pre-analysis plan, PAP, data security, vulnerable populations, research transparency.",
+      "input": "a trial design",
+      "hands": "registration and ethics text",
+      "cannot": "does not submit to a registry"
+    },
+    {
+      "name": "rct-power-calculations",
+      "path": "skills/rct-power-calculations",
+      "stage": "domain",
+      "what": "Calculate statistical power and sample sizes for RCTs. Use when user mentions: power analysis, sample size calculation, minimum detectable effect, MDE, statistical power, effect size, clustering effects, design effect, ICC, intra-cluster correlation.",
+      "input": "an expected effect and a variance",
+      "hands": "sample size and minimum detectable effect",
+      "cannot": "does not substitute for a pre-analysis plan"
+    },
+    {
+      "name": "rct-randomization",
+      "path": "skills/rct-randomization",
+      "stage": "domain",
+      "what": "Implement randomization methods for RCTs. Use when user mentions: random assignment, treatment allocation, stratification, blocking, permutation randomization, cluster randomization, randomization balance, misfit handling, re-randomization.",
+      "input": "a sample and an allocation rule",
+      "hands": "a randomisation scheme and a record of it",
+      "cannot": "does not analyse the result"
+    },
+    {
+      "name": "replication-package",
+      "path": "skills/replication-package",
+      "stage": "domain",
+      "what": "Assemble a submission-ready replication package to the AEA Data and Code Availability Standard (DCAS) / openICPSR / Social Science Reproduction Platform expectations — standard replication README, dataset manifest, computational-requirements capture, a Table/Figure → script:line map, and a confident",
+      "input": "code, data and a manuscript",
+      "hands": "an AEA-standard replication package",
+      "cannot": "does not obtain data the authors may not share"
+    },
+    {
+      "name": "saturation-assess",
+      "path": "skills/saturation-assess",
+      "stage": "domain",
+      "what": "Assesses whether a declared stopping rule was actually met, against real coded data. Use this skill after codebook-apply has produced codings and a stopping rule has been declared — typically the typed rule preregistered through osf-prereg — to compute per-unit code accumulation, the new-information",
+      "input": "coded interviews in collection order",
+      "hands": "a saturation judgement with its evidence",
+      "cannot": "does not decide when to stop collecting"
+    },
+    {
+      "name": "survey-bias-check",
+      "path": "skills/survey-bias-check",
+      "stage": "domain",
+      "what": "Reviews a survey or questionnaire for question wording and design problems: leading, loaded, double-barreled, assumptive and hypothetical questions, double negatives, unbalanced scales, overlapping or gapped answer ranges, missing \\\"none\\\" or \\\"other\\\" options, recall periods, agree/disagree grids a",
+      "input": "a questionnaire",
+      "hands": "a list of wording and ordering biases with fixes",
+      "cannot": "does not test the instrument on respondents"
+    },
+    {
+      "name": "survey-sample-size",
+      "path": "skills/survey-sample-size",
+      "stage": "domain",
+      "what": "Calculates survey sample size: how many responses are needed for a margin of error and confidence level, a power analysis to compare two groups (minimum detectable difference), NPS margins and comparisons, minimum subgroup sizes, MaxDiff and conjoint rules of thumb, invitations from a response rate,",
+      "input": "a target precision and a design",
+      "hands": "required sample size and expected design effect",
+      "cannot": "does not fix non-response"
+    },
+    {
+      "name": "survey-weighting",
+      "path": "skills/survey-weighting",
+      "stage": "domain",
+      "what": "Weights a survey sample to known population totals by raking (iterative proportional fitting) or cell weighting: reads target margins, rakes to a stated tolerance, trims extreme weights and re-rakes, and reports the design effect, Kish effective sample size, weight distribution and weighted estimate",
+      "input": "survey data and known population margins",
+      "hands": "weights, design effect and weighted estimates",
+      "cannot": "does not correct a biased sample"
+    },
+    {
+      "name": "thematic-analysis",
+      "path": "skills/thematic-analysis",
+      "stage": "domain",
+      "what": "Conduct rigorous thematic analysis (TA) of qualitative data following Braun and Clarke's (2006) six-phase framework. Use whenever the user mentions 'thematic analysis', 'TA', 'Braun and Clarke', 'qualitative coding', 'identifying themes', or asks for help analysing interviews, focus groups, open-end",
+      "input": "interview or open-text data",
+      "hands": "coded themes with an audit trail",
+      "cannot": "does not replace intercoder reliability checking"
+    }
+  ],
+  "field_sources": [
+    {
+      "repository": "Lambenthan/mixed-methods-instrument-design",
+      "commit": "4da17b48e6ab",
+      "licence": "MIT",
+      "skills": [
+        "mixed-methods-instrument-design"
+      ]
+    },
+    {
+      "repository": "brycewang-stanford/AER-Skills",
+      "commit": "99e1672550a3",
+      "licence": "MIT",
+      "skills": [
+        "aer-identification",
+        "aer-replication",
+        "aer-robustness"
+      ]
+    },
+    {
+      "repository": "keemanxp/thematic-analysis-skill",
+      "commit": "b4f30e32bdd5",
+      "licence": "MIT",
+      "skills": [
+        "thematic-analysis"
+      ]
+    },
+    {
+      "repository": "pedrohcgs/claude-code-my-workflow",
+      "commit": "fe7077463c06",
+      "licence": "MIT",
+      "skills": [
+        "replication-package"
+      ]
+    },
+    {
+      "repository": "questionpunk/research-skills",
+      "commit": "668a5d0755ad",
+      "licence": "MIT",
+      "skills": [
+        "likert-analysis",
+        "maxdiff-design",
+        "survey-bias-check",
+        "survey-sample-size",
+        "survey-weighting"
+      ]
+    },
+    {
+      "repository": "smirik/psy-qm-skills",
+      "commit": "fb1474734255",
+      "licence": "MIT",
+      "skills": [
+        "codebook-construct",
+        "irr-report",
+        "saturation-assess"
+      ]
+    },
+    {
+      "repository": "sshtomar/claude-code-skills-social-science",
+      "commit": "cedc827e2ade",
+      "licence": "MIT",
+      "skills": [
+        "difference-in-differences",
+        "rct-core-design",
+        "rct-data-analysis",
+        "rct-ethics-registration",
+        "rct-power-calculations",
+        "rct-randomization"
+      ]
+    }
+  ]
+}
