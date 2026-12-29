@@ -1,0 +1,40 @@
+{
+ "id": "construction-traceability",
+ "proposal": "abstract-number-no-computation",
+ "kind": "behaviour",
+ "what": "The section seat's guard fails the abstract that names a b=0.50 / K=0.75 K_law construction no code computes, and passes the corrected abstract with the code that now computes it.",
+ "proves": "The guard separates the two real versions of the same paper: the reviewed one, where the construction exists only in the abstract, and the corrected one, where code/keff.py names both constants.",
+ "does_not_prove": "That the code computes the construction correctly, or that the printed number is the one the code produces. It proves the construction has a home in the archive; the arithmetic still has to be checked.",
+ "cases": [
+  {
+   "name": "recorded defect: abstract at 3335747 against code/keff.py at 3335747",
+   "argv": "/tmp/simp/skills/review-panel/02-section-reviewer/scripts/construction_trace.py --abstract /tmp/simp/skills/replay/fixtures/manuscript_prefix.tex --code /tmp/simp/skills/replay/fixtures/code_prefix",
+   "exit": 1,
+   "expect_exit": 1,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "code root /tmp/simp/skills/replay/fixtures/code_prefix: 1 source file(s)",
+    "FINDING construction=b=0.50, K_law factor=0.75: the abstract names the construction b=0.50, K_law factor=0.75 but no code file contains all of it (b=0.50 in /tmp/simp/skills/replay/fixtures/code_prefix/keff.py; K_law factor=0.75 in no file)",
+    "1 finding(s)"
+   ]
+  },
+  {
+   "name": "control: abstract at 9d5a489 against code/keff.py at 9d5a489",
+   "argv": "/tmp/simp/skills/review-panel/02-section-reviewer/scripts/construction_trace.py --abstract /tmp/simp/skills/replay/fixtures/manuscript_postfix.tex --code /tmp/simp/skills/replay/fixtures/code_postfix",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "code root /tmp/simp/skills/replay/fixtures/code_postfix: 1 source file(s)",
+    "ok      every construction named in the abstract has a home in the code",
+    "0 finding(s)"
+   ]
+  }
+ ],
+ "pass": true,
+ "tree": "/tmp/simp/skills/review-panel",
+ "regression_failures": [],
+ "verdict": "accept"
+}

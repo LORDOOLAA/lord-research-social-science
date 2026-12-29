@@ -1,0 +1,40 @@
+{
+ "id": "p-value-resolution",
+ "proposal": "p-value-resolution",
+ "kind": "behaviour",
+ "what": "The statistics seat's guard fires on a p-value finer than the design's attainable resolution, and stays quiet on the corrected claims.",
+ "proves": "The guard reproduces the recorded defect from the recorded claim, and it accepts the corrected claims that the fix commit put in the paper.",
+ "does_not_prove": "That a reviewer will read the finding, or that every p-value in a paper is written in the claims file the guard reads. The guard sees only what it is given.",
+ "cases": [
+  {
+   "name": "recorded claim: p < 0.0001 on 4 of 16 clusters",
+   "argv": "/tmp/simp/skills/review-panel/03-statistics-reviewer/scripts/pvalue_resolution.py /tmp/simp/skills/replay/fixtures/claims_threshold_reported.json",
+   "exit": 1,
+   "expect_exit": 1,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "design: modulus-clustered randomisation, composite indicator (4 primes of 16 moduli) (4 of 16 treated)",
+    "  assignments C(16,4) = 1,820",
+    "  smallest attainable p: 0.0005495 one-sided, 0.001099 two-sided"
+   ]
+  },
+  {
+   "name": "control: the corrected claims (0.00055 one-sided, 0.0011 two-sided)",
+   "argv": "/tmp/simp/skills/review-panel/03-statistics-reviewer/scripts/pvalue_resolution.py /tmp/simp/skills/replay/fixtures/claims_threshold_corrected.json",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "design: modulus-clustered randomisation, composite indicator (4 primes of 16 moduli) (4 of 16 treated)",
+    "  assignments C(16,4) = 1,820",
+    "  smallest attainable p: 0.0005495 one-sided, 0.001099 two-sided"
+   ]
+  }
+ ],
+ "pass": true,
+ "tree": "/tmp/simp/skills/review-panel",
+ "regression_failures": [],
+ "verdict": "accept"
+}

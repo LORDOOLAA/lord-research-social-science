@@ -4,7 +4,7 @@ Everything in `skills/` is either third-party open-source work copied in unchang
 
 Pinned 2026-12-28. Machine-readable version: `upstream.lock`.
 
-**155 vendored skills from 39 repositories, plus 21 skills written here.** 20 of the vendored skills are the field layer added for this area, from `Lambenthan/mixed-methods-instrument-design` at `4da17b48e6ab`; `brycewang-stanford/AER-Skills` at `99e1672550a3`; `keemanxp/thematic-analysis-skill` at `b4f30e32bdd5`; `pedrohcgs/claude-code-my-workflow` at `fe7077463c06`; `questionpunk/research-skills` at `668a5d0755ad`; `smirik/psy-qm-skills` at `fb1474734255`; `sshtomar/claude-code-skills-social-science` at `cedc827e2ade`. The review panel additionally runs 3 vendored engines from `OIerYangJZ/Science-Skill`, listed with the shared material at the end of the table.
+**155 vendored skills from 39 repositories, plus 24 skills written here.** 20 of the vendored skills are the field layer added for this area, from `Lambenthan/mixed-methods-instrument-design` at `4da17b48e6ab`; `brycewang-stanford/AER-Skills` at `99e1672550a3`; `keemanxp/thematic-analysis-skill` at `b4f30e32bdd5`; `pedrohcgs/claude-code-my-workflow` at `fe7077463c06`; `questionpunk/research-skills` at `668a5d0755ad`; `smirik/psy-qm-skills` at `fb1474734255`; `sshtomar/claude-code-skills-social-science` at `cedc827e2ade`. The review panel additionally runs 3 vendored engines from `OIerYangJZ/Science-Skill`, listed with the shared material at the end of the table.
 
 ## Vendored skills and shared material
 | Path | Repository | Path in that repo | Commit | Licence | Checked |

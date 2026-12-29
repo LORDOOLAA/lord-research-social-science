@@ -1,0 +1,22 @@
+{
+ "id": "p-value-resolution",
+ "proposal": "p-value-resolution",
+ "kind": "behaviour",
+ "what": "The statistics seat's guard fires on a p-value finer than the design's attainable resolution, and stays quiet on the corrected claims.",
+ "proves": "The guard reproduces the recorded defect from the recorded claim, and it accepts the corrected claims that the fix commit put in the paper.",
+ "does_not_prove": "That a reviewer will read the finding, or that every p-value in a paper is written in the claims file the guard reads. The guard sees only what it is given.",
+ "cases": [
+  {
+   "name": "recorded claim: p < 0.0001 on 4 of 16 clusters",
+   "command": ["{skill}/03-statistics-reviewer/scripts/pvalue_resolution.py", "{fixtures}/claims_threshold_reported.json"],
+   "expect_exit": 1,
+   "expect_stdout": ["below it"]
+  },
+  {
+   "name": "control: the corrected claims (0.00055 one-sided, 0.0011 two-sided)",
+   "command": ["{skill}/03-statistics-reviewer/scripts/pvalue_resolution.py", "{fixtures}/claims_threshold_corrected.json"],
+   "expect_exit": 0,
+   "expect_stdout": ["0 finding(s)"]
+  }
+ ]
+}

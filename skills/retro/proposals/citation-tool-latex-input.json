@@ -1,0 +1,28 @@
+{
+ "cluster": "citation-tool-latex-input",
+ "title": "The citation engine cannot read a LaTeX thebibliography",
+ "target": "skills/citation-audit",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-composite-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 4,
+ "extra_tool_calls": 4,
+ "requirement": "cv.py extract should accept .tex and pull the thebibliography block, or the citation seat should say how to convert one before it runs.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "cv.py belongs to skills/citation-audit; the fix and its fixture belong in that skill, not in the panel.",
+ "evidence": [
+  {
+   "run": "2026-12-28-composite-panel",
+   "event": "E5",
+   "kind": "tool_failure",
+   "skill_says": "python3 -I ../../citation-audit/scripts/cv.py extract refs.bib --out work/refs.json",
+   "skill_file": "skills/review-panel/07-citation-reviewer/SKILL.md:20",
+   "what_happened": "cv.py extract accepts .txt/.md/.docx/.pdf/.bib/.ris/.json and refuses a LaTeX thebibliography. The manuscript's bibliography is a thebibliography block, so the documented command cannot run on the paper as it is.",
+   "workaround": "Converted the bibliography to text by hand, ran extract on that, then did the level-1 check with the arXiv API and the level-2 check by opening the load-bearing sources.",
+   "replay_mode": "none"
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "cluster": "no-preregistration-genre",
+ "title": "The panel has no seat that can review a pre-registration",
+ "target": "skills/review-panel/01-panel",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 1,
+ "extra_tool_calls": 0,
+ "requirement": "An intake genre for pre-registrations, and a seat that checks the three things one has to satisfy: the committed analysis is the one that will run, the rules are fixed rather than described, and the predictions are falsifiable as written.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "No scored pre-registration with known defects exists to test a seat against, so the seat would ship unvalidated.",
+ "evidence": [
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E3",
+   "kind": "missing_check",
+   "skill_says": "**The genre**, because it sets the standard: theoretical result, method,",
+   "skill_file": "skills/review-panel/01-panel/SKILL.md:58",
+   "what_happened": "The intake genre list has no pre-registration entry, and no seat checks the three things a pre-registration must satisfy: that the committed analysis is the analysis that will run, that the rules are fixed rather than described, and that the predictions are falsifiable as written. Pointed at a pre-registration the panel would produce almost nothing.",
+   "workaround": "Answered the three questions by hand against the two prereg/ documents and the commit times, and reported the genre gap as a panel finding.",
+   "replay_mode": "none"
+  }
+ ]
+}

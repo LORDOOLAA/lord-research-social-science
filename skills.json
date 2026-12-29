@@ -1,6 +1,6 @@
 {
   "repository": "lord-research-social-science",
-  "core_commit": "5d2103f352596a5cafe91886802c20c6b7b75a2b",
+  "core_commit": "15403beb72fd8040e8bab6fa35b6fd0b1e7aa45b",
   "field_upstream": {
     "repository": "K-Dense-AI/scientific-agent-skills",
     "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
@@ -8,8 +8,8 @@
   },
   "generated": "2026-12-28",
   "counts": {
-    "total": 148,
-    "lifecycle": 128,
+    "total": 151,
+    "lifecycle": 131,
     "field": 20
   },
   "how_to_read": "One entry per skill. stage is where it sits in the pipeline; input is what it needs to start; hands is the artefact the next stage consumes; cannot is the boundary, stated so a router does not use it for the wrong job. Descriptions are the skill's own frontmatter; input, hands and cannot are written by hand because the frontmatter does not carry them.",
@@ -1359,6 +1359,33 @@
       "input": "interview or open-text data",
       "hands": "coded themes with an audit trail",
       "cannot": "does not replace intercoder reliability checking"
+    },
+    {
+      "name": "run-record",
+      "path": "skills/run-record",
+      "stage": "meta",
+      "what": "Write down what one stage of one skill run actually did: the tool calls from the trace, the moments the skill's instructions did not match the work, and the outcome. Versioned schema, one plain JSON file per run, no server.",
+      "input": "a finished stage and its tool-call trace",
+      "hands": "a run record the retro can cluster and the replay can re-check",
+      "cannot": "does not judge the work, does not measure reasoning or tokens, and does not merge runs"
+    },
+    {
+      "name": "retro",
+      "path": "skills/retro",
+      "stage": "meta",
+      "what": "Read a set of run records, cluster the failure and workaround events, and propose concrete edits to the skills that would have prevented them, each with the evidence, the requirement and the acceptance test it needs.",
+      "input": "run records",
+      "hands": "proposals, never edits",
+      "cannot": "does not apply an edit and does not rank by anything except what the trace counts"
+    },
+    {
+      "name": "replay",
+      "path": "skills/replay",
+      "stage": "meta",
+      "what": "Decide whether a proposed edit is an improvement: run its guard on the artefacts the run records preserve, require it to find the recorded defect, and require every control case in the suite to keep passing.",
+      "input": "a proposal and the recorded artefacts",
+      "hands": "an accept or reject verdict with the commands, exit codes and output behind it",
+      "cannot": "does not re-run the agent, so it cannot measure a run's length or prove an agent will follow the edit"
     }
   ],
   "field_sources": [

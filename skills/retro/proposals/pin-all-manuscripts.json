@@ -1,0 +1,28 @@
+{
+ "cluster": "pin-all-manuscripts",
+ "title": "The documented pack command pinned one manuscript file, not all of them",
+ "target": "skills/review-panel/01-panel",
+ "state": "applied",
+ "runs": [
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 4,
+ "extra_tool_calls": 3,
+ "requirement": "One --manuscript flag carrying every entry path, and a line telling the operator to compare the 'manuscripts pinned:' count with the entry list before dispatching.",
+ "guard": "skills/review-panel/01-panel/scripts/pin_instruction.py",
+ "check": "pin-instruction",
+ "blocked_by": null,
+ "evidence": [
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E1",
+   "kind": "workaround",
+   "skill_says": "--manuscript main.tex --manuscript supplement.pdf",
+   "skill_file": "skills/review-panel/01-panel/SKILL.md:80",
+   "what_happened": "review_pack.py declares --manuscript with nargs='*', so a repeated flag replaces the previous one and PIN.json records the last file only. The first pack recorded the PDF and not the markdown; line numbers in the markdown reports were against an unpinned file.",
+   "workaround": "Re-packed with both entry files under a single --manuscript flag, then compared the 'manuscripts pinned:' line of the script's own output against the entry list before dispatching.",
+   "replay_mode": "instruction"
+  }
+ ]
+}

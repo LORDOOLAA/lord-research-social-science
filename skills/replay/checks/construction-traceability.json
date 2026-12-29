@@ -1,0 +1,22 @@
+{
+ "id": "construction-traceability",
+ "proposal": "abstract-number-no-computation",
+ "kind": "behaviour",
+ "what": "The section seat's guard fails the abstract that names a b=0.50 / K=0.75 K_law construction no code computes, and passes the corrected abstract with the code that now computes it.",
+ "proves": "The guard separates the two real versions of the same paper: the reviewed one, where the construction exists only in the abstract, and the corrected one, where code/keff.py names both constants.",
+ "does_not_prove": "That the code computes the construction correctly, or that the printed number is the one the code produces. It proves the construction has a home in the archive; the arithmetic still has to be checked.",
+ "cases": [
+  {
+   "name": "recorded defect: abstract at 3335747 against code/keff.py at 3335747",
+   "command": ["{skill}/02-section-reviewer/scripts/construction_trace.py", "--abstract", "{fixtures}/manuscript_prefix.tex", "--code", "{fixtures}/code_prefix"],
+   "expect_exit": 1,
+   "expect_stdout": ["no code file contains all of it"]
+  },
+  {
+   "name": "control: abstract at 9d5a489 against code/keff.py at 9d5a489",
+   "command": ["{skill}/02-section-reviewer/scripts/construction_trace.py", "--abstract", "{fixtures}/manuscript_postfix.tex", "--code", "{fixtures}/code_postfix"],
+   "expect_exit": 0,
+   "expect_stdout": ["has a home in the code"]
+  }
+ ]
+}

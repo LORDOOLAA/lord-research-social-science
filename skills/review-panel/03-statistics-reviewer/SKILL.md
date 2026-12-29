@@ -239,6 +239,13 @@ when the analysis is too liberal for the claim being made.
 - **One-sided tests** that are not declared.
 - **p-values reported to implausible precision**, or recomputed inconsistently
   between abstract, text and table.
+- **A p finer than the design can resolve.** Count the assignments: k treated
+  units out of n leave C(n,k), so the smallest attainable p is 1/C(n,k)
+  one-sided and 2/C(n,k) two-sided. Four clusters out of sixteen is 1,820
+  assignments, so "p < 0.0001" cannot come from that design. Put the design and
+  the reported p in a JSON file and run
+  `scripts/pvalue_resolution.py claims.json`; it prints the arithmetic and exits
+  1 when a claim is below the floor.
 - **The word "proves".** No test proves a hypothesis.
 
 ## Error bars and uncertainty

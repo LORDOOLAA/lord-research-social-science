@@ -1,0 +1,270 @@
+{
+ "schema": "lord-research-skills/run-record",
+ "schema_version": "1.0.0",
+ "run_id": "2026-12-28-composite-panel",
+ "created_at": "2026-12-28T11:14:48Z",
+ "recorded_from": "runs/2026-12-28-composite-panel/trace.json, the agent's tool-call log",
+ "subject": {
+  "repo": "LORDOOLAA/lord-grokking-composite",
+  "commit": "3335747",
+  "artifacts": [
+   {
+    "path": "paper/main.tex",
+    "sha256": "393833fe6f7ae98bc1f74f2be326ce567aaec9a94e3a908fc6d02ca22f69f21d",
+    "note": "the reviewed version; the SHA-256 prefix 393833fe is the hash quoted in the panel's PIN.json and in the referee report"
+   },
+   {
+    "path": "paper/tab/t1.tex",
+    "sha256": "805ab04a75e4a62a0681f1aecd91c09bb2f8b9a457e5033425f3f2f5eccdca24",
+    "note": "Table 1 as reviewed, before the cell-count correction"
+   },
+   {
+    "path": "code/keff.py",
+    "sha256": "a3b651165df3e3ea706254550bb2b200dbbc5e7dd9bc143be5ecbf1d51019f9d",
+    "note": "the archive's analysis script, as reviewed: no path computes the abstract's b=0.50 construction"
+   }
+  ]
+ },
+ "skill": {
+  "name": "review-panel/01-panel",
+  "path": "skills/review-panel/01-panel",
+  "version": "v1.1",
+  "commit": "a15335a"
+ },
+ "stage": "review",
+ "phase": "Phases 1-5: pack, dispatch, collect, verify, decide",
+ "task": "Run the review panel over the composite-moduli manuscript for an MLJ submission and produce a referee report.",
+ "outcome": "succeeded",
+ "observables": {
+  "tool_calls": 108,
+  "failed_tool_calls": 5,
+  "distinct_commands": 88,
+  "retry_groups": 8,
+  "wall_clock_seconds": 750,
+  "derived_from": "trace 2026-12-28-composite-panel: 108 tool calls"
+ },
+ "events": [
+  {
+   "id": "E1",
+   "kind": "workaround",
+   "cluster": "panel-serial-dispatch",
+   "phase": "Phase 2: Dispatch",
+   "step": 14,
+   "skill_ref": {
+    "path": "skills/review-panel/01-panel/SKILL.md",
+    "line": 103,
+    "quote": "Launch one reviewer per role, all in the same message so they run in parallel,"
+   },
+   "expected": "Seven reviewers dispatched together, each isolated from the others, running at the same time.",
+   "actual": "One agent ran all seven seats one after another. Isolation was kept (each seat read only the pack), independence was not: a finding made by the section seat could bias the statistics seat that ran after it.",
+   "workaround": "Ran the seats sequentially in one reader and stated the loss of independence in the report, so the reader knows the findings rest on re-checked evidence rather than on seven independent judgements.",
+   "cost": {
+    "attempts": 1,
+    "extra_calls": 0
+   },
+   "evidence": [
+    {
+     "type": "transcript",
+     "ref": "panel run, 2026-12-28",
+     "observed": "the caveat paragraph in the delivered report: 'the panel assumes seven isolated reviewers dispatched in parallel. I am one agent'"
+    },
+    {
+     "type": "file",
+     "ref": "skills/review-panel/01-panel/SKILL.md",
+     "observed": "the skill has no runner; dispatch is an instruction to an operator, not a mechanism"
+    }
+   ],
+   "replay": {
+    "mode": "none",
+    "reason": "Whether reviewers ran in parallel is a property of the environment that ran them, not of the skill text. No artefact records it, so no replay can settle it. The fix is a runner or a documented single-operator mode, and neither is in this repository."
+   }
+  },
+  {
+   "id": "E2",
+   "kind": "missing_check",
+   "cluster": "abstract-number-no-computation",
+   "phase": "Phase 4: Verify",
+   "step": 41,
+   "skill_ref": {
+    "path": "skills/review-panel/02-section-reviewer/SKILL.md",
+    "line": 298,
+    "quote": "Every number in the abstract against its cell in a table or figure."
+   },
+   "expected": "The seam check catches an abstract number that no table, figure or script produces.",
+   "actual": "The abstract's robustness sentence (largest composite residual 0.13 dex, inside the tolerance at all sixteen moduli) has no cell anywhere: no table prints it and no script computes it. The seam rule compares the abstract to tables and figures, so a number that appears in neither passes it.",
+   "workaround": "Recomputed the construction by hand from the stated parameters (b=0.50, K=0.75 K_law, offset recalibrated on the primes): offset +0.864 against the paper's +0.86, so the same construction, but the largest residual is 0.313 dex at n=100 and 11 of 16 are inside the tolerance. Reported as a P0 on the abstract.",
+   "cost": {
+    "attempts": 4,
+    "extra_calls": 4,
+    "match": "keff"
+   },
+   "evidence": [
+    {
+     "type": "command",
+     "ref": "grep for the construction in the archive",
+     "observed": "no b=0.50 code path anywhere in code/; the number is printed in the abstract and nowhere else"
+    },
+    {
+     "type": "commit",
+     "ref": "b44c6cf",
+     "observed": "the fix put the computation in code/keff.py and printed it from reproduce.sh, then rewrote the sentence to 0.313 dex, eleven of sixteen, 0.383 dex span"
+    }
+   ],
+   "replay": {
+    "mode": "behaviour",
+    "check": "construction-traceability"
+   }
+  },
+  {
+   "id": "E3",
+   "kind": "missing_check",
+   "cluster": "table-cell-count",
+   "phase": "Phase 4: Verify",
+   "step": 62,
+   "skill_ref": {
+    "path": "skills/review-panel/06-figures-tables-reviewer/SKILL.md",
+    "line": 112,
+    "quote": "**Arithmetic.** Columns that should sum to 100 that do not. A total row that does not equal its parts."
+   },
+   "expected": "The table checklist catches a row whose cell count does not match the table's column count.",
+   "actual": "Table 1 declares twelve columns and the four prime rows carry eleven cells: the u value prints under Delta and the word 'ref.' under the call column, so the table reads u = -0.351%. The checklist recomputes column values but never counts cells, so a row that is shifted by one column passes every arithmetic rule it has.",
+   "workaround": "Counted the cells in the printed table by hand against the tabular spec and reported the missing ampersand as a minor.",
+   "cost": {
+    "attempts": 1,
+    "extra_calls": 1
+   },
+   "evidence": [
+    {
+     "type": "file",
+     "ref": "paper/tab/t1.tex at 3335747",
+     "observed": "tabular spec {r l r c r c c r r r r l} is twelve columns; each prime row splits into eleven cells"
+    },
+    {
+     "type": "commit",
+     "ref": "b44c6cf",
+     "observed": "the corrected table carries the twelfth cell"
+    }
+   ],
+   "replay": {
+    "mode": "behaviour",
+    "check": "table-cell-count"
+   }
+  },
+  {
+   "id": "E4",
+   "kind": "workaround",
+   "cluster": "verify-without-tools",
+   "phase": "Phase 4: Verify",
+   "step": 30,
+   "skill_ref": {
+    "path": "skills/review-panel/01-panel/SKILL.md",
+    "line": 142,
+    "quote": "Recompute, rerun, or read the source. Never adopt a reviewer's arithmetic."
+   },
+   "expected": "The panel supplies the means to recompute: a script or a documented command per check, so that verification is a step in the panel and not a separate piece of work.",
+   "actual": "The panel's scripts produce findings, not numbers. Every recomputation in this run was written ad hoc by the panel lead outside the panel, in throwaway scripts that are not kept and cannot be re-run against the next paper.",
+   "workaround": "Wrote eight throwaway scripts to recompute residuals, counts and correlations, and reported the results with their inputs quoted so the arithmetic could be followed.",
+   "cost": {
+    "attempts": 8,
+    "extra_calls": 8,
+    "match": "python3 - <<"
+   },
+   "evidence": [
+    {
+     "type": "command",
+     "ref": "eight heredoc scripts in the trace",
+     "observed": "each recomputation is a fresh script; none is stored in the panel"
+    }
+   ],
+   "replay": {
+    "mode": "none",
+    "reason": "Nothing persists to replay: the recomputation scripts were written into a temporary directory and are gone. What would make this replayable is a check script per claim, kept with the seat that owns the claim."
+   }
+  },
+  {
+   "id": "E5",
+   "kind": "tool_failure",
+   "cluster": "citation-tool-latex-input",
+   "phase": "Seat 07: citations",
+   "step": 79,
+   "skill_ref": {
+    "path": "skills/review-panel/07-citation-reviewer/SKILL.md",
+    "line": 20,
+    "quote": "python3 -I ../../citation-audit/scripts/cv.py extract refs.bib --out work/refs.json"
+   },
+   "expected": "The citation seat's engine reads the manuscript's bibliography and audits the references.",
+   "actual": "cv.py extract accepts .txt/.md/.docx/.pdf/.bib/.ris/.json and refuses a LaTeX thebibliography. The manuscript's bibliography is a thebibliography block, so the documented command cannot run on the paper as it is.",
+   "workaround": "Converted the bibliography to text by hand, ran extract on that, then did the level-1 check with the arXiv API and the level-2 check by opening the load-bearing sources.",
+   "cost": {
+    "attempts": 4,
+    "extra_calls": 4,
+    "match": "cv.py"
+   },
+   "evidence": [
+    {
+     "type": "command",
+     "ref": "cv.py extract on the manuscript",
+     "observed": "refuses .tex; accepts .bib and .txt"
+    },
+    {
+     "type": "file",
+     "ref": "skills/citation-audit/scripts/cv.py",
+     "observed": "the extract source list has no .tex entry"
+    }
+   ],
+   "replay": {
+    "mode": "none",
+    "reason": "cv.py lives in skills/citation-audit, not in review-panel, so an edit here would be a change to a different skill. The replay needs that skill's fixtures, which this repository does not carry."
+   }
+  },
+  {
+   "id": "E6",
+   "kind": "skill_defect",
+   "cluster": "integrity-scan-no-dedupe",
+   "phase": "Seat 05: reproducibility",
+   "step": 88,
+   "skill_ref": {
+    "path": "skills/review-panel/05-reproducibility-reviewer/SKILL.md",
+    "line": 77,
+    "quote": "abstract, and require the artefact to produce them. If the rerun is cheap, run"
+   },
+   "expected": "The integrity scan's output is a short list of distinct suspicious idioms to look at.",
+   "actual": "The scan returned twelve leads for this paper; eleven are the same two idioms (factorisation counters, RNG jitter on a scatter plot) and one is real. The output is a flat list with no grouping, so the reading cost is the number of hits, not the number of problems.",
+   "workaround": "Read all twelve, identified the eleven duplicates, and told the author to ignore them rather than putting them in the report.",
+   "cost": {
+    "attempts": 1,
+    "extra_calls": 0,
+    "match": "integrity_scan"
+   },
+   "evidence": [
+    {
+     "type": "command",
+     "ref": "integrity_scan run in work-reproducibility/",
+     "observed": "12 leads, 11 of them two repeated idioms"
+    }
+   ],
+   "replay": {
+    "mode": "none",
+    "reason": "The scan is vendored from another repository (vendor/science-skill), so a fix here would be overwritten by the next vendor sync. It needs to go upstream."
+   }
+  }
+ ],
+ "known_good": [
+  {
+   "what": "review_pack.py packed 67 files, pinned the manuscript hash, and created seven work copies",
+   "evidence": "PIN.json in the run's panel directory"
+  },
+  {
+   "what": "reproduce.sh ran clean in 57 s and every generated table came out byte-identical",
+   "evidence": "trace step 28, /tmp/repro.log"
+  },
+  {
+   "what": "review_report.py computed the verdict from the ledger, exited 1 and refused to be final while any severe finding was unverified",
+   "evidence": "trace, review_report.py invocation"
+  },
+  {
+   "what": "the pre-registration claim was checked against the GitHub API and held",
+   "evidence": "prereg/predictions.md at 0f4af06 versus the archived copy"
+  }
+ ]
+}

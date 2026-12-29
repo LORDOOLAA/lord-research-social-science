@@ -1,0 +1,51 @@
+{
+ "id": "table-cell-count",
+ "proposal": "table-cell-count",
+ "kind": "behaviour",
+ "what": "The figures-and-tables seat's guard finds the four prime rows that carry eleven cells in a twelve-column table, and passes the corrected table and an untouched control table.",
+ "proves": "The guard finds exactly the rows the review found by hand, on the table as it was reviewed, and does not fire on the corrected version of the same table or on a second table from the same paper.",
+ "does_not_prove": "That a table is correct because its cell counts agree. It counts cells; it does not check that the right number is in the right cell.",
+ "cases": [
+  {
+   "name": "recorded defect: Table 1 at 3335747, four prime rows short a cell",
+   "argv": "/tmp/simp/skills/review-panel/06-figures-tables-reviewer/scripts/tablecheck.py /tmp/simp/skills/replay/fixtures/table_t1_prefix.tex",
+   "exit": 1,
+   "expect_exit": 1,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "FINDING /tmp/simp/skills/replay/fixtures/table_t1_prefix.tex row 18: 11 cells in a 12-column table",
+    "        97 & prime & -- & 0 & 5.173 & 5.369 [5.350, 5.396] & 5.018 [4.887, 5.018] & +0.016 & +0.054 & $-0.351$ & ref.",
+    "FINDING /tmp/simp/skills/replay/fixtures/table_t1_prefix.tex row 19: 11 cells in a 12-column table"
+   ]
+  },
+  {
+   "name": "control: the same table after b44c6cf",
+   "argv": "/tmp/simp/skills/review-panel/06-figures-tables-reviewer/scripts/tablecheck.py /tmp/simp/skills/replay/fixtures/table_t1_postfix.tex",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "ok      /tmp/simp/skills/replay/fixtures/table_t1_postfix.tex: every row matches its column count",
+    "0 finding(s) in 1 file(s)"
+   ]
+  },
+  {
+   "name": "control: Table 2 of the same paper, which was correct as reviewed",
+   "argv": "/tmp/simp/skills/review-panel/06-figures-tables-reviewer/scripts/tablecheck.py /tmp/simp/skills/replay/fixtures/table_t2_control.tex",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "ok      /tmp/simp/skills/replay/fixtures/table_t2_control.tex: every row matches its column count",
+    "0 finding(s) in 1 file(s)"
+   ]
+  }
+ ],
+ "pass": true,
+ "tree": "/tmp/simp/skills/review-panel",
+ "regression_failures": [],
+ "verdict": "accept"
+}

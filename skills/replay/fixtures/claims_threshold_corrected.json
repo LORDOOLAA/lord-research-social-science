@@ -1,0 +1,21 @@
+{
+ "design": {
+  "units": 16,
+  "treated": 4,
+  "label": "modulus-clustered randomisation, composite indicator (4 primes of 16 moduli)"
+ },
+ "claims": [
+  {
+   "id": "M6-separation",
+   "where": "appendix A, complete separation of 4 primes from 12 composites",
+   "p": "0.00055",
+   "sided": "one-sided"
+  },
+  {
+   "id": "M3-endpoint",
+   "where": "section 7, endpoint contrast, after the correction in 17a198f",
+   "p": "0.0011",
+   "sided": "two-sided"
+  }
+ ]
+}

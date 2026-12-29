@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Four candidate information budgets for the memorisation cost $K$, each recalibrated on
+the four primes by the same median-offset rule before it is scored on the composites, so that the
+offset absorbs whatever level error a form carries. Residuals are measured minus the variant's own
+prime-calibrated prediction, in dex of parameter count, over the sixteen composites. The last
+column is how far the variant moves the law's own crossover, $L(n)-L_{\rm var}(n)$. Dropping the
+logarithmic term is not separable here: the refitted offset ($1.296$ dex) absorbs the level and only
+the scatter changes. The factored budget is not a re-parameterisation but a different claim, that
+the network stores the prime-power sub-tables instead of the whole table; it is wrong by more than
+the whole tolerance at every modulus where the two budgets differ. Within the factored row the
+shift is $0.00$ at $n=121$ and $n=125$, where the two budgets coincide, so those two moduli sit
+outside the printed range.}
+\label{tab:budgets}
+\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+budget for $K$ & $\delta$ & mean $r$ & SD & RMSE & worst $|r|$ & shift in $L(n)$ \\
+\midrule
+$\alpha n^{2}\log_2(n+2)$ & $+0.180$ & $-0.112$ & $0.080$ & $0.136$ & $0.231$ & -- \\
+$\alpha n^{2}\log_2 n$ & $+0.183$ & $-0.113$ & $0.080$ & $0.136$ & $0.231$ & $<0.01$ \\
+$\alpha n^{2}$, log term dropped & $+1.296$ & $-0.114$ & $0.093$ & $0.145$ & $0.300$ & $1.04$ to $1.22$ \\
+$\alpha\sum_i q_i^{2}\log_2(q_i+2)$ & $+0.180$ & $+1.652$ & $0.925$ & $1.879$ & $2.835$ & $0.86$ to $2.95$ \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -130,6 +130,12 @@ printed small or read in a list.
 - **Rounding** consistent within a column, and consistent with the text.
 - **Rows that do not correspond to anything in the method.** A condition in a
   table that is not described anywhere.
+- **The cell count.** Every row must carry as many cells as the column spec
+  declares. A row one cell short prints its last value under the wrong header,
+  and every arithmetic rule above still passes it because the numbers are all
+  present and correct, only in the wrong columns. Run
+  `scripts/tablecheck.py paper/tab/*.tex`; it counts cells against the spec and
+  names the row.
 
 ## Consistency across the paper
 

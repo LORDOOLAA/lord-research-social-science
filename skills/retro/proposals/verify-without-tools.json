@@ -1,0 +1,28 @@
+{
+ "cluster": "verify-without-tools",
+ "title": "Every recomputation in the verify phase was a throwaway script",
+ "target": "skills/review-panel/01-panel",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-composite-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 8,
+ "extra_tool_calls": 8,
+ "requirement": "A check script per claim that stays with the seat that owns the claim, so the next paper is verified with the same arithmetic.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "Each claim needs its own check and its own fixture. Nothing recorded so far can be re-run because nothing was kept.",
+ "evidence": [
+  {
+   "run": "2026-12-28-composite-panel",
+   "event": "E4",
+   "kind": "workaround",
+   "skill_says": "Recompute, rerun, or read the source. Never adopt a reviewer's arithmetic.",
+   "skill_file": "skills/review-panel/01-panel/SKILL.md:142",
+   "what_happened": "The panel's scripts produce findings, not numbers. Every recomputation in this run was written ad hoc by the panel lead outside the panel, in throwaway scripts that are not kept and cannot be re-run against the next paper.",
+   "workaround": "Wrote eight throwaway scripts to recompute residuals, counts and correlations, and reported the results with their inputs quoted so the arithmetic could be followed.",
+   "replay_mode": "none"
+  }
+ ]
+}

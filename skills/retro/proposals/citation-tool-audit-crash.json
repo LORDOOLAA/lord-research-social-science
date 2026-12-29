@@ -1,0 +1,28 @@
+{
+ "cluster": "citation-tool-audit-crash",
+ "title": "cv.py audit --sources arxiv crashes with a KeyError",
+ "target": "skills/citation-audit",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 6,
+ "extra_tool_calls": 5,
+ "requirement": "Fix the source list in cvp/verify.py and add a test that runs each source name through it.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "Same as above, plus a recorded response cache: the audit needs the network.",
+ "evidence": [
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E4",
+   "kind": "tool_failure",
+   "skill_says": "python3 -I ../../citation-audit/scripts/cv.py audit refs.bib \\",
+   "skill_file": "skills/review-panel/07-citation-reviewer/SKILL.md:23",
+   "what_happened": "cv.py audit --sources arxiv crashes with KeyError 'arxiv' at cvp/verify.py:357, and crossref+openalex did not finish four references in 100 seconds. The seat's own command cannot complete on a paper with a normal bibliography.",
+   "workaround": "Fell back to lit_graph resolve plus manual reading of the sources, and recorded the citation seat as partially checked.",
+   "replay_mode": "none"
+  }
+ ]
+}

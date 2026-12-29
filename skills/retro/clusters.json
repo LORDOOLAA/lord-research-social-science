@@ -1,0 +1,83 @@
+{
+ "panel-serial-dispatch": {
+  "title": "The panel assumes seven reviewers dispatched in parallel",
+  "target": "skills/review-panel/01-panel",
+  "guard": null,
+  "requirement": "Either a runner that dispatches one agent per seat, or an explicit single-operator mode in the skill text that says what independence is lost and what replaces it.",
+  "blocked_by": "A task agent cannot spawn agents. Until the panel runs where it can, the only honest fix is the text."
+ },
+ "pin-all-manuscripts": {
+  "title": "The documented pack command pinned one manuscript file, not all of them",
+  "target": "skills/review-panel/01-panel",
+  "guard": "skills/review-panel/01-panel/scripts/pin_instruction.py",
+  "check": "pin-instruction",
+  "requirement": "One --manuscript flag carrying every entry path, and a line telling the operator to compare the 'manuscripts pinned:' count with the entry list before dispatching.",
+  "blocked_by": null
+ },
+ "abstract-number-no-computation": {
+  "title": "A number in the abstract came from a construction no code computes",
+  "target": "skills/review-panel/02-section-reviewer",
+  "guard": "skills/review-panel/02-section-reviewer/scripts/construction_trace.py",
+  "check": "construction-traceability",
+  "requirement": "A seam that reads the abstract for a construction named in its own parameters and fails when no code file contains all of them.",
+  "blocked_by": null
+ },
+ "table-cell-count": {
+  "title": "A table row carried fewer cells than the table has columns",
+  "target": "skills/review-panel/06-figures-tables-reviewer",
+  "guard": "skills/review-panel/06-figures-tables-reviewer/scripts/tablecheck.py",
+  "check": "table-cell-count",
+  "requirement": "A check that counts every row's cells against the tabular column spec, because a shifted row passes every arithmetic rule in the checklist.",
+  "blocked_by": null
+ },
+ "p-value-resolution": {
+  "title": "A p-value finer than the design's attainable resolution was reported",
+  "target": "skills/review-panel/03-statistics-reviewer",
+  "guard": "skills/review-panel/03-statistics-reviewer/scripts/pvalue_resolution.py",
+  "check": "p-value-resolution",
+  "requirement": "A rule and a script that count the design's assignments C(n,k) and flag any reported p below 1/C one-sided or 2/C two-sided.",
+  "blocked_by": null
+ },
+ "verify-without-tools": {
+  "title": "Every recomputation in the verify phase was a throwaway script",
+  "target": "skills/review-panel/01-panel",
+  "guard": null,
+  "requirement": "A check script per claim that stays with the seat that owns the claim, so the next paper is verified with the same arithmetic.",
+  "blocked_by": "Each claim needs its own check and its own fixture. Nothing recorded so far can be re-run because nothing was kept."
+ },
+ "citation-tool-latex-input": {
+  "title": "The citation engine cannot read a LaTeX thebibliography",
+  "target": "skills/citation-audit",
+  "guard": null,
+  "requirement": "cv.py extract should accept .tex and pull the thebibliography block, or the citation seat should say how to convert one before it runs.",
+  "blocked_by": "cv.py belongs to skills/citation-audit; the fix and its fixture belong in that skill, not in the panel."
+ },
+ "citation-tool-audit-crash": {
+  "title": "cv.py audit --sources arxiv crashes with a KeyError",
+  "target": "skills/citation-audit",
+  "guard": null,
+  "requirement": "Fix the source list in cvp/verify.py and add a test that runs each source name through it.",
+  "blocked_by": "Same as above, plus a recorded response cache: the audit needs the network."
+ },
+ "integrity-scan-no-dedupe": {
+  "title": "The integrity scan reports the same idiom once per hit",
+  "target": "skills/review-panel/vendor/science-skill",
+  "guard": null,
+  "requirement": "Group identical idioms and print one line per idiom with its count.",
+  "blocked_by": "The scan is vendored. A local edit is overwritten by the next vendor sync, so the change has to go upstream."
+ },
+ "no-preregistration-genre": {
+  "title": "The panel has no seat that can review a pre-registration",
+  "target": "skills/review-panel/01-panel",
+  "guard": null,
+  "requirement": "An intake genre for pre-registrations, and a seat that checks the three things one has to satisfy: the committed analysis is the one that will run, the rules are fixed rather than described, and the predictions are falsifiable as written.",
+  "blocked_by": "No scored pre-registration with known defects exists to test a seat against, so the seat would ship unvalidated."
+ },
+ "rerun-blocked-by-hardcoded-paths": {
+  "title": "Six analysis scripts hard-code an absolute Windows path",
+  "target": "skills/review-panel/05-reproducibility-reviewer",
+  "guard": null,
+  "requirement": "A rule that an absolute path in the artefact is a finding at a named severity, and a lint that finds them.",
+  "blocked_by": "The lint needs a fixture: a small artefact with one hard-coded path and one clean script. None is recorded yet."
+ }
+}

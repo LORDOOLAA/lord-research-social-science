@@ -1,0 +1,187 @@
+{
+ "schema": "lord-research-skills/run-record",
+ "schema_version": "1.0.0",
+ "run_id": "2026-12-28-threshold-panel",
+ "created_at": "2026-12-28T11:14:21Z",
+ "recorded_from": "runs/2026-12-28-threshold-panel/trace.json, the agent's tool-call log",
+ "subject": {
+  "repo": "LORDOOLAA/lord-threshold-invariance",
+  "commit": "75d787b5",
+  "artifacts": [
+   {"path": "paper/threshold-invariance.md", "note": "the reviewed manuscript, pinned by the panel's PIN.json at git 75d787b5"},
+   {"path": "paper/threshold-invariance.pdf", "note": "the second entry file, and the one the first pack pinned by itself"}
+  ]
+ },
+ "skill": {
+  "name": "review-panel/01-panel",
+  "path": "skills/review-panel/01-panel",
+  "version": "v1.1",
+  "commit": "a15335a"
+ },
+ "stage": "review",
+ "phase": "Phases 1-5: pack, dispatch, collect, verify, decide",
+ "task": "Run the review panel over the threshold-invariance manuscript and produce a referee report.",
+ "outcome": "succeeded",
+ "observables": {
+  "tool_calls": 84,
+  "failed_tool_calls": 7,
+  "distinct_commands": 67,
+  "retry_groups": 8,
+  "wall_clock_seconds": 722,
+  "derived_from": "trace 2026-12-28-threshold-panel: 84 tool calls"
+ },
+ "events": [
+  {
+   "id": "E1",
+   "kind": "workaround",
+   "cluster": "pin-all-manuscripts",
+   "phase": "Phase 1: Pack and pin",
+   "step": 30,
+   "skill_ref": {
+    "path": "skills/review-panel/01-panel/SKILL.md",
+    "line": 80,
+    "quote": "--manuscript main.tex --manuscript supplement.pdf"
+   },
+   "expected": "Following the documented command pins both entry files, so every line number in every report refers to a hashed version.",
+   "actual": "review_pack.py declares --manuscript with nargs='*', so a repeated flag replaces the previous one and PIN.json records the last file only. The first pack recorded the PDF and not the markdown; line numbers in the markdown reports were against an unpinned file.",
+   "workaround": "Re-packed with both entry files under a single --manuscript flag, then compared the 'manuscripts pinned:' line of the script's own output against the entry list before dispatching.",
+   "cost": {"attempts": 4, "extra_calls": 3, "match": "review_pack.py pack"},
+   "evidence": [
+    {"type": "file", "ref": "skills/review-panel/vendor/science-skill/skills/mock-review/scripts/review_pack.py", "observed": "p.add_argument('--manuscript', nargs='*', default=[])"},
+    {"type": "command", "ref": "first pack in the run", "observed": "PIN.json held one manuscript hash for two entry files"},
+    {"type": "commit", "ref": "5d2103f", "observed": "the skill text was rewritten to one flag with all paths, and to compare the pinned count against the entry list"}
+   ],
+   "replay": {"mode": "instruction", "check": "pin-instruction"}
+  },
+  {
+   "id": "E2",
+   "kind": "missing_check",
+   "cluster": "p-value-resolution",
+   "phase": "Seat 03: statistics",
+   "step": 55,
+   "skill_ref": {
+    "path": "skills/review-panel/03-statistics-reviewer/SKILL.md",
+    "line": 238,
+    "quote": "**Exact p versus threshold.** \"p < 0.05\" hides whether it was 0.049 or 0.0001."
+   },
+   "expected": "A p-value finer than the design can resolve is caught by the statistics seat.",
+   "actual": "The paper reports p < 0.0001 for a contrast over sixteen clusters with four treated. The exact randomisation distribution has C(16,4) = 1,820 assignments, so the smallest attainable two-sided p is 0.0011. The seat's rule checks how a p is written, not whether the design can produce it.",
+   "workaround": "Computed the attainable resolution by hand, re-derived the exact randomisation p, and reported the claim as a major with the arithmetic.",
+   "cost": {"attempts": 1, "extra_calls": 1},
+   "evidence": [
+    {"type": "file", "ref": "paper/threshold-invariance.md, section 7", "observed": "p below 0.0001 reported for the 4-of-16 separation"},
+    {"type": "commit", "ref": "17a198f", "observed": "the corrected text reports the randomisation p at the design's resolution"}
+   ],
+   "replay": {"mode": "behaviour", "check": "p-value-resolution"}
+  },
+  {
+   "id": "E3",
+   "kind": "missing_check",
+   "cluster": "no-preregistration-genre",
+   "phase": "Phase 0: Intake",
+   "step": 1,
+   "skill_ref": {
+    "path": "skills/review-panel/01-panel/SKILL.md",
+    "line": 58,
+    "quote": "**The genre**, because it sets the standard: theoretical result, method,"
+   },
+   "expected": "The panel knows what a pre-registration is and checks it as one.",
+   "actual": "The intake genre list has no pre-registration entry, and no seat checks the three things a pre-registration must satisfy: that the committed analysis is the analysis that will run, that the rules are fixed rather than described, and that the predictions are falsifiable as written. Pointed at a pre-registration the panel would produce almost nothing.",
+   "workaround": "Answered the three questions by hand against the two prereg/ documents and the commit times, and reported the genre gap as a panel finding.",
+   "cost": {"attempts": 1, "extra_calls": 0},
+   "evidence": [
+    {"type": "file", "ref": "skills/review-panel/01-panel/SKILL.md", "observed": "genre list: theoretical, method, computational, laboratory, trial, observational, qualitative, review, survey, engineering"},
+    {"type": "commit", "ref": "3c8771d, ccb964e", "observed": "the pre-registrations the panel had no seat for"}
+   ],
+   "replay": {"mode": "none", "reason": "There is no artefact whose outcome changes when the panel gains a pre-registration seat: the check is a reading of a document by a reviewer. A replay would need a scored pre-registration with known defects, which does not exist in this repository."}
+  },
+  {
+   "id": "E4",
+   "kind": "tool_failure",
+   "cluster": "citation-tool-audit-crash",
+   "phase": "Seat 07: citations",
+   "step": 47,
+   "skill_ref": {
+    "path": "skills/review-panel/07-citation-reviewer/SKILL.md",
+    "line": 23,
+    "quote": "python3 -I ../../citation-audit/scripts/cv.py audit refs.bib \\"
+   },
+   "expected": "The citation seat runs the audit and gets existence and metadata verdicts for every reference.",
+   "actual": "cv.py audit --sources arxiv crashes with KeyError 'arxiv' at cvp/verify.py:357, and crossref+openalex did not finish four references in 100 seconds. The seat's own command cannot complete on a paper with a normal bibliography.",
+   "workaround": "Fell back to lit_graph resolve plus manual reading of the sources, and recorded the citation seat as partially checked.",
+   "cost": {"attempts": 6, "extra_calls": 5, "match": "cv.py"},
+   "evidence": [
+    {"type": "command", "ref": "cv.py audit --sources arxiv", "observed": "KeyError: 'arxiv' at cvp/verify.py:357"},
+    {"type": "command", "ref": "cv.py audit --sources crossref,openalex", "observed": "did not finish four references in 100 s"}
+   ],
+   "replay": {"mode": "none", "reason": "cv.py is in skills/citation-audit and its crash is in that skill's engine; the fixture (a bibliography plus the network responses) is not in this repository. A replay here would need network access and a recorded response cache."}
+  },
+  {
+   "id": "E5",
+   "kind": "skill_defect",
+   "cluster": "integrity-scan-no-dedupe",
+   "phase": "Seat 05: reproducibility",
+   "step": 44,
+   "skill_ref": {
+    "path": "skills/review-panel/05-reproducibility-reviewer/SKILL.md",
+    "line": 38,
+    "quote": "**R, rerun.** You ran it and observed the result."
+   },
+   "expected": "The integrity scan's output is a short list of distinct suspicious idioms.",
+   "actual": "The scan returned 30 leads on 18 files; 24 of them are the same idiom (a bare except around trace loading). The output does not group or dedupe, so it reads as 24 findings and is one.",
+   "workaround": "Counted the idiom by hand, reported it once, and told the reader the scan's lead count is not a finding count.",
+   "cost": {"attempts": 1, "extra_calls": 1, "match": "integrity_scan"},
+   "evidence": [
+    {"type": "command", "ref": "integrity_scan on the pack", "observed": "30 leads, 24 the same idiom"}
+   ],
+   "replay": {"mode": "none", "reason": "The scan is vendored from vendor/science-skill; a local fix would be overwritten by the next vendor sync, so the edit belongs upstream and cannot be replayed here."}
+  },
+  {
+   "id": "E6",
+   "kind": "skill_defect",
+   "cluster": "rerun-blocked-by-hardcoded-paths",
+   "phase": "Seat 05: reproducibility",
+   "step": 36,
+   "skill_ref": {
+    "path": "skills/review-panel/05-reproducibility-reviewer/SKILL.md",
+    "line": 38,
+    "quote": "**R, rerun.** You ran it and observed the result."
+   },
+   "expected": "The reproducibility seat can run the artefact's own scripts from the pack.",
+   "actual": "Six of the paper's analysis scripts hard-code C:\\Research Paper, so they cannot run in the pack or on any machine but the author's. The seat cannot reach its own top evidence tier on this paper, and records NOT CHECKED instead.",
+   "workaround": "Recorded the rerun as NOT CHECKED with its cost, and checked the ledger arithmetic directly instead of re-running the analysis.",
+   "cost": {"attempts": 1, "extra_calls": 0},
+   "evidence": [
+    {"type": "command", "ref": "grep for absolute paths in analysis/", "observed": "six scripts with C:\\Research Paper"},
+    {"type": "commit", "ref": "17a198f", "observed": "the corrected artefact states the paths and what a rerun needs"}
+   ],
+   "replay": {"mode": "none", "reason": "The defect is in the paper's code, not in the skill. What the skill needs is a rule that a hard-coded absolute path is a finding at a named severity; that rule can be linted, but no lint here has a fixture to lint yet."}
+  },
+  {
+   "id": "E7",
+   "kind": "workaround",
+   "cluster": "panel-serial-dispatch",
+   "phase": "Phase 2: Dispatch",
+   "step": 52,
+   "skill_ref": {
+    "path": "skills/review-panel/01-panel/SKILL.md",
+    "line": 103,
+    "quote": "Launch one reviewer per role, all in the same message so they run in parallel,"
+   },
+   "expected": "Seven reviewers dispatched together and isolated from each other.",
+   "actual": "One agent ran the seven seats sequentially. Isolation was kept, independence was not, and the skill offers no mode for a single operator.",
+   "workaround": "Ran the seats in sequence, each written from the pack alone with no cross-reading until the decision, and said so in the report.",
+   "cost": {"attempts": 1, "extra_calls": 0},
+   "evidence": [
+    {"type": "transcript", "ref": "panel run, 2026-12-28", "observed": "'a task agent cannot spawn agents, so all seven seats were run by one reader, sequentially'"}
+   ],
+   "replay": {"mode": "none", "reason": "As E1 in the composite run: parallelism is a property of the runner, not of the text, and no artefact records it."}
+  }
+ ],
+ "known_good": [
+  {"what": "After the re-pack, PIN.json held both manuscript hashes at git 75d787b5", "evidence": "PIN.json in the run's panel directory"},
+  {"what": "review_report.py computed the 16-row ledger, exited 1, and refused to be final while a severe finding was unverified", "evidence": "trace, review_report.py invocation"},
+  {"what": "lit_graph.py produced a real finding: a concurrent 2026 preprint the paper does not cite", "evidence": "work-novelty/nov/search_log.md"},
+  {"what": "cv.py extract parsed all four references from the markdown bibliography correctly", "evidence": "trace step 43"}
+ ]
+}

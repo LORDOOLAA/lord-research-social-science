@@ -1,0 +1,39 @@
+{
+ "cluster": "integrity-scan-no-dedupe",
+ "title": "The integrity scan reports the same idiom once per hit",
+ "target": "skills/review-panel/vendor/science-skill",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-composite-panel",
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 2,
+ "attempts_in_trace": 2,
+ "extra_tool_calls": 1,
+ "requirement": "Group identical idioms and print one line per idiom with its count.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "The scan is vendored. A local edit is overwritten by the next vendor sync, so the change has to go upstream.",
+ "evidence": [
+  {
+   "run": "2026-12-28-composite-panel",
+   "event": "E6",
+   "kind": "skill_defect",
+   "skill_says": "abstract, and require the artefact to produce them. If the rerun is cheap, run",
+   "skill_file": "skills/review-panel/05-reproducibility-reviewer/SKILL.md:77",
+   "what_happened": "The scan returned twelve leads for this paper; eleven are the same two idioms (factorisation counters, RNG jitter on a scatter plot) and one is real. The output is a flat list with no grouping, so the reading cost is the number of hits, not the number of problems.",
+   "workaround": "Read all twelve, identified the eleven duplicates, and told the author to ignore them rather than putting them in the report.",
+   "replay_mode": "none"
+  },
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E5",
+   "kind": "skill_defect",
+   "skill_says": "**R, rerun.** You ran it and observed the result.",
+   "skill_file": "skills/review-panel/05-reproducibility-reviewer/SKILL.md:38",
+   "what_happened": "The scan returned 30 leads on 18 files; 24 of them are the same idiom (a bare except around trace loading). The output does not group or dedupe, so it reads as 24 findings and is one.",
+   "workaround": "Counted the idiom by hand, reported it once, and told the reader the scan's lead count is not a finding count.",
+   "replay_mode": "none"
+  }
+ ]
+}

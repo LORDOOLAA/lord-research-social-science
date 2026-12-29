@@ -1,0 +1,39 @@
+{
+ "cluster": "panel-serial-dispatch",
+ "title": "The panel assumes seven reviewers dispatched in parallel",
+ "target": "skills/review-panel/01-panel",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-composite-panel",
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 2,
+ "attempts_in_trace": 2,
+ "extra_tool_calls": 0,
+ "requirement": "Either a runner that dispatches one agent per seat, or an explicit single-operator mode in the skill text that says what independence is lost and what replaces it.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "A task agent cannot spawn agents. Until the panel runs where it can, the only honest fix is the text.",
+ "evidence": [
+  {
+   "run": "2026-12-28-composite-panel",
+   "event": "E1",
+   "kind": "workaround",
+   "skill_says": "Launch one reviewer per role, all in the same message so they run in parallel,",
+   "skill_file": "skills/review-panel/01-panel/SKILL.md:103",
+   "what_happened": "One agent ran all seven seats one after another. Isolation was kept (each seat read only the pack), independence was not: a finding made by the section seat could bias the statistics seat that ran after it.",
+   "workaround": "Ran the seats sequentially in one reader and stated the loss of independence in the report, so the reader knows the findings rest on re-checked evidence rather than on seven independent judgements.",
+   "replay_mode": "none"
+  },
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E7",
+   "kind": "workaround",
+   "skill_says": "Launch one reviewer per role, all in the same message so they run in parallel,",
+   "skill_file": "skills/review-panel/01-panel/SKILL.md:103",
+   "what_happened": "One agent ran the seven seats sequentially. Isolation was kept, independence was not, and the skill offers no mode for a single operator.",
+   "workaround": "Ran the seats in sequence, each written from the pack alone with no cross-reading until the decision, and said so in the report.",
+   "replay_mode": "none"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "design": {
+  "units": 16,
+  "treated": 4,
+  "label": "modulus-clustered randomisation, composite indicator (4 primes of 16 moduli)"
+ },
+ "claims": [
+  {
+   "id": "M3",
+   "where": "section 7, endpoint contrast, as reviewed at 75d787b5",
+   "p": "<0.0001",
+   "sided": "two-sided"
+  }
+ ]
+}

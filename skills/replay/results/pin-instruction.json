@@ -1,0 +1,39 @@
+{
+ "id": "pin-instruction",
+ "proposal": "pin-all-manuscripts",
+ "kind": "instruction",
+ "what": "The panel's lint fails the skill text that documented a repeated --manuscript flag, and passes the text that replaced it.",
+ "proves": "The dangerous instruction is gone from the skill and the safe one is there, in the two real versions of the file: the one the threshold review ran against and the one at HEAD.",
+ "does_not_prove": "That an operator will follow the instruction. This is a lint on prose, not a run of the pack script; the script behaves the same in both versions, which is why the fix was to the text.",
+ "cases": [
+  {
+   "name": "recorded defect: 01-panel/SKILL.md at a15335a, which the threshold review followed",
+   "argv": "/tmp/simp/skills/review-panel/01-panel/scripts/pin_instruction.py /tmp/simp/skills/replay/fixtures/panel_SKILL_prefix.md",
+   "exit": 1,
+   "expect_exit": 1,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "FINDING /tmp/simp/skills/replay/fixtures/panel_SKILL_prefix.md code block 1: the command repeats --manuscript; with nargs='*' the second flag replaces the first and PIN.json records only the last file",
+    "        --manuscript main.tex --manuscript supplement.pdf \\",
+    "FINDING /tmp/simp/skills/replay/fixtures/panel_SKILL_prefix.md: the text never asks the operator to compare the 'manuscripts pinned:' count with the entry files, so a silent single-file pin passes unnoticed"
+   ]
+  },
+  {
+   "name": "control: 01-panel/SKILL.md at HEAD, after 5d2103f",
+   "argv": "/tmp/simp/skills/review-panel/01-panel/scripts/pin_instruction.py /tmp/simp/skills/review-panel/01-panel/SKILL.md",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "ok      /tmp/simp/skills/review-panel/01-panel/SKILL.md: the pack instruction pins every entry file",
+    "0 finding(s) in 1 file(s)"
+   ]
+  }
+ ],
+ "pass": true,
+ "tree": "/tmp/simp/skills/review-panel",
+ "regression_failures": [],
+ "verdict": "accept"
+}

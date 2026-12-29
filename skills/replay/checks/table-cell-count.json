@@ -1,0 +1,28 @@
+{
+ "id": "table-cell-count",
+ "proposal": "table-cell-count",
+ "kind": "behaviour",
+ "what": "The figures-and-tables seat's guard finds the four prime rows that carry eleven cells in a twelve-column table, and passes the corrected table and an untouched control table.",
+ "proves": "The guard finds exactly the rows the review found by hand, on the table as it was reviewed, and does not fire on the corrected version of the same table or on a second table from the same paper.",
+ "does_not_prove": "That a table is correct because its cell counts agree. It counts cells; it does not check that the right number is in the right cell.",
+ "cases": [
+  {
+   "name": "recorded defect: Table 1 at 3335747, four prime rows short a cell",
+   "command": ["{skill}/06-figures-tables-reviewer/scripts/tablecheck.py", "{fixtures}/table_t1_prefix.tex"],
+   "expect_exit": 1,
+   "expect_stdout": ["4 finding(s)"]
+  },
+  {
+   "name": "control: the same table after b44c6cf",
+   "command": ["{skill}/06-figures-tables-reviewer/scripts/tablecheck.py", "{fixtures}/table_t1_postfix.tex"],
+   "expect_exit": 0,
+   "expect_stdout": ["0 finding(s)"]
+  },
+  {
+   "name": "control: Table 2 of the same paper, which was correct as reviewed",
+   "command": ["{skill}/06-figures-tables-reviewer/scripts/tablecheck.py", "{fixtures}/table_t2_control.tex"],
+   "expect_exit": 0,
+   "expect_stdout": ["0 finding(s)"]
+  }
+ ]
+}

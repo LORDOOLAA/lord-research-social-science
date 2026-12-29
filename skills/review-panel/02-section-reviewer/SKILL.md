@@ -313,6 +313,13 @@ Run these last. Each one compares two places in the document.
    reviewer owns the display; you own whether the sentence is supported.)
 9. The declarations against the claim: a competing interest, a funder, or a
    registration that does not match what is reported.
+10. **Every construction named in the abstract against the code that computes
+   it.** Run `scripts/construction_trace.py --abstract <manuscript> --code <code
+   root>`. It pulls the parameter values out of any construction the abstract
+   names ("a law with b=0.50 and K=0.75 K_law") and fails when no code file
+   contains all of them. Item 1 compares the abstract with tables and figures, so
+   a number that comes from a construction nothing computes passes it; this one
+   catches that case. A construction the archive cannot produce is a P0.
 
 ## Coverage record
 

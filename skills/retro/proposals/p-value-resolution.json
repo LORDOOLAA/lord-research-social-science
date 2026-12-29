@@ -1,0 +1,28 @@
+{
+ "cluster": "p-value-resolution",
+ "title": "A p-value finer than the design's attainable resolution was reported",
+ "target": "skills/review-panel/03-statistics-reviewer",
+ "state": "applied",
+ "runs": [
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 1,
+ "extra_tool_calls": 1,
+ "requirement": "A rule and a script that count the design's assignments C(n,k) and flag any reported p below 1/C one-sided or 2/C two-sided.",
+ "guard": "skills/review-panel/03-statistics-reviewer/scripts/pvalue_resolution.py",
+ "check": "p-value-resolution",
+ "blocked_by": null,
+ "evidence": [
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E2",
+   "kind": "missing_check",
+   "skill_says": "**Exact p versus threshold.** \"p < 0.05\" hides whether it was 0.049 or 0.0001.",
+   "skill_file": "skills/review-panel/03-statistics-reviewer/SKILL.md:238",
+   "what_happened": "The paper reports p < 0.0001 for a contrast over sixteen clusters with four treated. The exact randomisation distribution has C(16,4) = 1,820 assignments, so the smallest attainable two-sided p is 0.0011. The seat's rule checks how a p is written, not whether the design can produce it.",
+   "workaround": "Computed the attainable resolution by hand, re-derived the exact randomisation p, and reported the claim as a major with the arithmetic.",
+   "replay_mode": "behaviour"
+  }
+ ]
+}

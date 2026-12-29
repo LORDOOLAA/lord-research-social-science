@@ -1,0 +1,28 @@
+{
+ "cluster": "table-cell-count",
+ "title": "A table row carried fewer cells than the table has columns",
+ "target": "skills/review-panel/06-figures-tables-reviewer",
+ "state": "applied",
+ "runs": [
+  "2026-12-28-composite-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 1,
+ "extra_tool_calls": 1,
+ "requirement": "A check that counts every row's cells against the tabular column spec, because a shifted row passes every arithmetic rule in the checklist.",
+ "guard": "skills/review-panel/06-figures-tables-reviewer/scripts/tablecheck.py",
+ "check": "table-cell-count",
+ "blocked_by": null,
+ "evidence": [
+  {
+   "run": "2026-12-28-composite-panel",
+   "event": "E3",
+   "kind": "missing_check",
+   "skill_says": "**Arithmetic.** Columns that should sum to 100 that do not. A total row that does not equal its parts.",
+   "skill_file": "skills/review-panel/06-figures-tables-reviewer/SKILL.md:112",
+   "what_happened": "Table 1 declares twelve columns and the four prime rows carry eleven cells: the u value prints under Delta and the word 'ref.' under the call column, so the table reads u = -0.351%. The checklist recomputes column values but never counts cells, so a row that is shifted by one column passes every arithmetic rule it has.",
+   "workaround": "Counted the cells in the printed table by hand against the tabular spec and reported the missing ampersand as a minor.",
+   "replay_mode": "behaviour"
+  }
+ ]
+}

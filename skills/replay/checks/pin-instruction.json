@@ -1,0 +1,22 @@
+{
+ "id": "pin-instruction",
+ "proposal": "pin-all-manuscripts",
+ "kind": "instruction",
+ "what": "The panel's lint fails the skill text that documented a repeated --manuscript flag, and passes the text that replaced it.",
+ "proves": "The dangerous instruction is gone from the skill and the safe one is there, in the two real versions of the file: the one the threshold review ran against and the one at HEAD.",
+ "does_not_prove": "That an operator will follow the instruction. This is a lint on prose, not a run of the pack script; the script behaves the same in both versions, which is why the fix was to the text.",
+ "cases": [
+  {
+   "name": "recorded defect: 01-panel/SKILL.md at a15335a, which the threshold review followed",
+   "command": ["{skill}/01-panel/scripts/pin_instruction.py", "{fixtures}/panel_SKILL_prefix.md"],
+   "expect_exit": 1,
+   "expect_stdout": ["the command repeats --manuscript"]
+  },
+  {
+   "name": "control: 01-panel/SKILL.md at HEAD, after 5d2103f",
+   "command": ["{skill}/01-panel/scripts/pin_instruction.py", "{panel}"],
+   "expect_exit": 0,
+   "expect_stdout": ["pins every entry file"]
+  }
+ ]
+}

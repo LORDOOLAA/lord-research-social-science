@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.2 - 2026-12-29
+
+Core `15403be` carried down from the shared pipeline: three new skills, guard scripts in four review-panel seats, and the document that explains how the three fit together.
+
+- `skills/run-record`, `skills/retro`, `skills/replay`: a run record of what one stage of one skill run actually did, a retro that clusters the failure and workaround events across records into proposals, and a replay that accepts a proposed edit only when its guard finds the recorded defect and every control case still passes. `run-record` carries a versioned schema and the records behind the proposals; `retro` carries its proposals; `replay` carries its checks, fixtures and results.
+- `skills/review-panel/01-panel`, `02-section-reviewer`, `03-statistics-reviewer`, `06-figures-tables-reviewer`: each of the four seats now carries a guard script and the instruction for when to run it, covering manuscript pinning, construction traceability, p-value resolution and table cell counts.
+- `docs/self-improvement.md`: how the record, retro and replay loop fits the rest of the pipeline.
+- `skills.json`: 131 entries where it had 128, `core_commit` now `15403beb72fd8040e8bab6fa35b6fd0b1e7aa45b`.
+- `CREDITS.md`: the licence split moved by one skill, one fewer MIT and one more Apache-2.0, and the count of skills written here is 24.
+- `README.md`: the core commit pin, and nothing else.
+- The field skills, the field section of `CREDITS.md` and the field entries in `skills.json` are unchanged.
+
 ## v1.0.1 - 2026-12-29
 
 Core `5d2103f` carried down from the shared pipeline.

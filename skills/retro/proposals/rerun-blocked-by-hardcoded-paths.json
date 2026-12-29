@@ -1,0 +1,28 @@
+{
+ "cluster": "rerun-blocked-by-hardcoded-paths",
+ "title": "Six analysis scripts hard-code an absolute Windows path",
+ "target": "skills/review-panel/05-reproducibility-reviewer",
+ "state": "needs-guard",
+ "runs": [
+  "2026-12-28-threshold-panel"
+ ],
+ "event_count": 1,
+ "attempts_in_trace": 1,
+ "extra_tool_calls": 0,
+ "requirement": "A rule that an absolute path in the artefact is a finding at a named severity, and a lint that finds them.",
+ "guard": null,
+ "check": null,
+ "blocked_by": "The lint needs a fixture: a small artefact with one hard-coded path and one clean script. None is recorded yet.",
+ "evidence": [
+  {
+   "run": "2026-12-28-threshold-panel",
+   "event": "E6",
+   "kind": "skill_defect",
+   "skill_says": "**R, rerun.** You ran it and observed the result.",
+   "skill_file": "skills/review-panel/05-reproducibility-reviewer/SKILL.md:38",
+   "what_happened": "Six of the paper's analysis scripts hard-code C:\\Research Paper, so they cannot run in the pack or on any machine but the author's. The seat cannot reach its own top evidence tier on this paper, and records NOT CHECKED instead.",
+   "workaround": "Recorded the rerun as NOT CHECKED with its cost, and checked the ledger arithmetic directly instead of re-running the analysis.",
+   "replay_mode": "none"
+  }
+ ]
+}
