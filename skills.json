@@ -1,6 +1,6 @@
 {
   "repository": "lord-research-social-science",
-  "core_commit": "b6f4a143e0de88b9ad416dccabf69935065f77d3",
+  "core_commit": "89af48657e739a12845c50341178f999893c93e8",
   "field_upstream": {
     "repository": "K-Dense-AI/scientific-agent-skills",
     "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",

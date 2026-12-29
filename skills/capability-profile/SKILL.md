@@ -1,6 +1,6 @@
 ---
 name: capability-profile
-description: "Write down what the researcher actually has before anything is planned: compute (which GPUs, how much VRAM, how many, how many bookable hours, cloud budget), instruments and lab equipment by name, software and licences, datasets they can legally access, people and their hours, money, and time. Also runs the entry interview that shapes the project: the field, whether they arrive with a research question or only an area (which decides whether ideation runs at all), the time budget that sets the depth of the study, the purpose, the team, whether data exists or must be collected, the deliverable, and what done looks like. Use at the start of a project, before a design, a proposal or a grant, when an advisor asks whether something is feasible, or when a plan needs checking against reality. Builds the profile by asking, routes the project onto the right pipeline, checks any plan against it and names the specific item that does not exist, and cuts a study down to the smallest version that still answers the question with what is on hand."
+description: "Write down what the researcher actually has before anything is planned: compute (which GPUs, how much VRAM, how many, how many bookable hours, cloud budget), instruments and lab equipment by name, software and licences, datasets they can legally access, people and their hours, money, and time. Also runs the entry interview that shapes the project: the field, whether they arrive with a research question or only an area (which decides whether ideation runs at all), the time budget that sets the depth of the study, the purpose, the team, whether data exists or must be collected, the deliverable, the citation style the target requires (the venue's own, APA 7, MLA 9, Chicago, IEEE, Vancouver, a .bst file, or not yet fixed), and what done looks like. Use at the start of a project, before a design, a proposal or a grant, when an advisor asks whether something is feasible, or when a plan needs checking against reality. Builds the profile by asking, routes the project onto the right pipeline, checks any plan against it and names the specific item that does not exist, and cuts a study down to the smallest version that still answers the question with what is on hand."
 license: MIT
 metadata:
   origin: original
@@ -36,6 +36,7 @@ This skill asks what the project is first, because that decides which envelope m
    - **Solo or team.** And if a team, who does what. Roles and ownership go here; hours go under `people:`.
    - **Data exists or has to be collected.** Collection is a stage with its own weeks, its own approval and its own way of failing. A plan that assumes data exists when it has to be collected is wrong by months, not by days.
    - **Deliverable.** Paper only, or code and artefacts released too. Artefacts change the work: seeds, pinned environments, a README that runs, an artifact evaluation checklist.
+   - **Citation style.** The style the target requires, written as `citation_style`: `venue` (or `venue:NAME`) when the venue has its own and that overrides any general choice, because it is the thing that decides; `apa7`, `mla9`, `chicago-author-date`, `chicago-notes`, `ieee`, `vancouver`; or `bst:PATH` for a LaTeX style file. When no venue is chosen yet, the answer is `unset`, and that is a real answer rather than a default. It is legitimate while the project is finding its question and not legitimate at submission, so `--check` warns on it and `--plan` blocks a plan at the writing or submission stage while it is still unset. A reference list cannot be checked against a style nobody picked.
    - **What done looks like.** One sentence in their words. Every later stage is measured against it, and it is what stops a project drifting into a second, unplanned paper.
    - **Continuing something.** If yes, what already exists: a draft, a dataset, code, a rejected submission with its reviews. A rejected paper with three reviews is a different starting point from a blank page.
 
@@ -107,9 +108,15 @@ This skill asks what the project is first, because that decides which envelope m
 
    The assumption list is what a reviewer reads when the numbers look too good, and what the next person reads when the GPUs are taken away.
 
+`profile.py --self-test` runs the rules that matter against fixtures, so a change to the
+script is caught rather than trusted: a blank style and an unset style are different answers,
+unset blocks only at the writing stage, and a talk is not blocked by it at all.
+
 ## What the checker catches
 
-- A frame with no field, no purpose, no deliverable, or no answer to what done looks like.
+- A frame with no field, no purpose, no deliverable, no citation style, or no answer to what done looks like.
+- A `citation_style` that is not one of the allowed values, so nobody downstream can act on it.
+- A plan at the writing or submission stage whose citation style is still `unset`: the form cannot be checked, so it is refused there rather than at review.
 - `starting_point: question` with no question written down. The pipeline would skip ideation and arrive at the novelty check with nothing to check.
 - `starting_point` anything other than `question` or `area`, and a team with no roles.
 - A device with no name, no model, no VRAM, or no bookable hours. Hours a machine exists are not hours you can use.
@@ -128,6 +135,7 @@ This skill asks what the project is first, because that decides which envelope m
 - **Unknown is not zero.** A blank field blocks the plan; it does not silently become a small number.
 - **Bookable hours, not installed capacity.** A machine shared with two other students at 30 hours a week is a 30-hour machine.
 - **Legal access is a hard constraint.** A dataset you cannot legally use does not exist for this project, however public its download page looks.
+- **The style is decided by what the target requires.** A venue's own style beats any general choice, and an unset style is a question still open, not a default to be assumed.
 - **Name the item.** "Not enough compute" is not a finding. "Needs 80 GB of VRAM; the largest device is lab-3090-1 with 24 GB" is.
 - **The envelope is dated.** It changes: someone graduates, a grant ends, a machine dies. Re-run the check when a plan slips, and put `updated:` on the profile when you do.
 - **Write the assumption, not the hope.** Every downstream plan says which entries of the profile it relies on, so a wrong envelope is a one-line fix instead of a rewrite.

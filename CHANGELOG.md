@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.4 - 2026-12-29
+
+Core `__CORE__` carried down from the shared pipeline: the entry interview now asks which citation style the target requires, and the citation reviewer checks the form against it instead of checking only that a source exists.
+
+- `skills/capability-profile`: `frame: citation_style` records the style the work has to be in, and the entry interview asks for it. The answer is `venue` or `venue:NAME` where the venue has its own style and that overrides any general choice, `apa7`, `mla9`, `chicago-author-date`, `chicago-notes`, `ieee`, `vancouver`, or `bst:PATH` for a LaTeX style file. `unset` is a real answer when no venue is chosen yet: `--check` reports it as a warning and `--plan` blocks a plan at the writing or submission stage while it is still unset, because a reference list cannot be checked against a style nobody picked. `plan.yaml` gained an optional `stage:` so the check knows where the project is. `profile.py --self-test` runs 20 cases over the rules, including the difference between a blank style and an unset one.
+- `skills/review-panel/07-citation-reviewer`: a new section, "The form the target requires". It reads the style and checks the reference list order, the in-text form, the punctuation of the scheme and the abbreviations against it, names the document and section it checked a venue's own style against, and when the style is unset reports that and checks only that every claim has a source and every source has a claim. Style findings are P2, P1 where the venue desk-rejects on format.
+- `skills.json`: `capability-profile` hands and `07-citation-reviewer` what and cannot now name the citation style. No stage, input or table position changed.
+- `README.md`: the core commit pin, and nothing else.
+
 ## v1.0.3 - 2026-12-29
 
 Core `b6f4a14` carried down from the shared pipeline: a checker that reads links the way a reader does, the six house rules the skills cite, two templates, four more skills, and one exceptions file that says what will never resolve and why.

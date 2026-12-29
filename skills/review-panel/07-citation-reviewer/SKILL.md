@@ -1,6 +1,6 @@
 ---
 name: citation-reviewer
-description: Verify every reference in a paper and every sentence that cites one. Resolves DOIs, arXiv and PubMed identifiers against Crossref, DataCite, arXiv and Europe PMC, flags fabricated or mistyped entries, retractions, errata and preprints that were later published, and then checks whether the cited work actually says what the sentence claims. Use when reviewing a manuscript, checking a bibliography, auditing an AI-compiled reference list, or before submission.
+description: Verify every reference in a paper and every sentence that cites one. Resolves DOIs, arXiv and PubMed identifiers against Crossref, DataCite, arXiv and Europe PMC, flags fabricated or mistyped entries, retractions, errata and preprints that were later published, checks that the reference list and the in-text citations are in the citation style the target requires, read from `citation_style` in the project's `capabilities.yaml`, and then checks whether the cited work actually says what the sentence claims. Use when reviewing a manuscript, checking a bibliography, auditing an AI-compiled reference list, or before submission.
 argument-hint: "[refs.bib | manuscript.docx | manuscript.pdf | survey.md] [--claims]"
 license: MIT
 ---
@@ -52,6 +52,50 @@ Check these first, because they are where the failures are:
 3. Citations used as the premise of this paper, or as the baseline it beats.
 4. Sentences that cite a review but state a specific result.
 5. Sentences that attribute a method to a paper that proposed something adjacent.
+
+## The form the target requires
+
+Metadata can be right and the reference list still wrong, because a venue asks for a
+particular style and rejects a paper that does not use it. Read the style before you
+read the entries:
+
+```
+# frame: citation_style in the project's capabilities.yaml
+venue | venue:NAME | apa7 | mla9 | chicago-author-date | chicago-notes | ieee | vancouver | bst:PATH | unset
+```
+
+**When a style is set, check the form against it.** Four things, in this order, because
+this is the order a copy editor reads them:
+
+1. **Reference list order.** Alphabetical by first author for the author-date schemes
+   (APA, MLA, Chicago author-date); order of first appearance in the text for the numeric
+   ones (IEEE, Vancouver, Chicago notes with a numbered list). A numeric list that is
+   alphabetical, or an alphabetical list that is in citation order, is a mechanical reject.
+2. **In-text form.** `(Smith, 2020)` for author-date, `(Smith 2020)` where Chicago drops the
+   comma, `[12]` for IEEE, superscript or `(12)` for Vancouver as the venue asks, and
+   footnotes for Chicago notes. A paper that mixes two schemes in one document is worse
+   than one that uses the wrong scheme consistently.
+3. **Punctuation of the scheme.** Where the period sits, whether the year is parenthesised,
+   `&` versus `and` before the last author, the `et al.` threshold (APA 7 at three or more
+   authors from the first citation, MLA at three, Chicago at four), and the page range form.
+4. **Abbreviations.** Journal titles abbreviated or spelled out as the style requires, month
+   names, edition and volume forms, and the treatment of `doi:` versus a full URL.
+
+For `venue` or `venue:NAME`, the venue's own published style governs and overrides any
+general choice, so check against the venue's author guide or template. **Name the document
+and the part of it you used**, because "checked against the venue guide" cannot be checked
+by anyone else and "Springer's reference style guide, section 4.1" can. Where you cannot
+obtain the guide, say which document you looked for and did not find, then check the
+mechanical items above, which every style agrees on.
+
+**When the field says `unset`, do not pick a style.** Report that the citation style is not
+fixed, and check only the two things that need no style: every claim has a source, and every
+source is cited by a claim. Name the field so the author can settle it, and note that the
+style has to be fixed before the writing stage; `capability-profile` blocks a plan there
+while it is unset.
+
+Style findings are P2, except where the venue desk-rejects on format, which the venue's own
+guide will say and which makes them P1.
 
 ## The referee's additional checks
 
@@ -108,6 +152,9 @@ source or removes the claim.
 
 ## Report
 
+- **The style check, with its evidence**: the style the profile names, the document and
+  section you checked the form against, and the deviations you found. When the style is
+  unset, say so and say what the pairing-only pass covered instead.
 - **Must fix**: confirmed errors (nonexistent entries, wrong authors or volume,
   retractions) and sentences the cited work does not support. For each: the
   current text, the correct information, the record link, the affected sentence.
@@ -125,5 +172,7 @@ source or removes the claim.
 - **Fabricated sources in a format the engine cannot parse** (a scanned
   bibliography, a superscript-numeric Word file after text conversion). Those
   need a manual pass, and you should say you did one.
+- **A house style you were never given.** If the venue's guide is not obtainable, the form
+  check covers only what every style agrees on, and the report says which part it could not do.
 - **Whether the citation was added to game a metric.** You can see the pattern;
   you cannot see the intent, and the finding should describe the pattern.
