@@ -25,6 +25,7 @@ NOT_A_SKILL = {"_shared", "review-panel"}
 
 errors = []
 warnings = []
+known = []
 
 
 def skill_dirs():
@@ -70,9 +71,121 @@ def check_index(dirs):
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
+# A bracketed target is only a link if it looks like a path. Markdown syntax is used for
+# other things in these skills: a citation marker ([O:2], [F]), a SMARTS pattern
+# ([CX3](=O), [#6]), a template placeholder ([url], [verified-url], [首图URL]). Flagging
+# those as broken links buries the real ones.
+PATH_EXTENSIONS = {
+    "md", "markdown", "py", "json", "yaml", "yml", "toml", "txt", "csv", "tsv", "tex",
+    "bib", "png", "jpg", "jpeg", "svg", "pdf", "sh", "bash", "ipynb", "csl", "r", "do",
+    "m", "js", "ts", "html", "css", "gz", "zip", "lock", "cfg", "ini", "rmd", "qmd",
+    "docx", "xlsx", "stan", "jl", "sql", "bpmn", "stl", "step", "dxf", "jsonl", "npy",
+}
+SCHEMES = ("http://", "https://", "mailto:", "tel:", "javascript:", "data:", "ftp://")
+
+
+def looks_like_path(target):
+    """True when a markdown bracket target is meant to be a file path in this repo."""
+    if target.startswith(SCHEMES) or target.startswith("#"):
+        return False
+    if any(c in target for c in "{<>*|"):
+        return False          # placeholder, not a path
+    clean = target.split("#", 1)[0]
+    if not clean:
+        return False          # pure anchor
+    if "/" in clean:
+        return True
+    ext = clean.rsplit(".", 1)[-1].lower() if "." in clean else ""
+    return ext in PATH_EXTENSIONS
+
+
+SELF_TEST = [
+    # (target, should_be_flagged)
+    ("../../rules/simulation-conventions.md", True),
+    ("../audit-reproducibility/SKILL.md", True),
+    ("reference-note.md", True),
+    ("./missing.py", True),
+    ("docs/nope.md#anchor", True),
+    ("../../../commands/review.md", True),
+    ("url", False),
+    ("verified-url", False),
+    ("verified-figure-url", False),
+    ("首图URL", False),
+    ("=O", False),
+    ("[O:2]", False),
+    ("[#6]", False),
+    ("javascript:globalThis.sourceLinkRan=true", False),
+    ("https://example.com/x", False),
+    ("#anchor", False),
+    ("/tmp/<fig>.png", False),
+    ("37.700,-122.401", False),
+    # a link that escapes the root is resolved against the root, not rejected
+    ("../../../templates/decision-record.md", True),
+]
+
+
+def self_test():
+    bad = 0
+    for target, want in SELF_TEST:
+        got = looks_like_path(target)
+        if got != want:
+            bad += 1
+            print(f"self-test FAIL: {target!r} flagged={got} expected={want}")
+    print(f"self-test: {len(SELF_TEST) - bad}/{len(SELF_TEST)} cases correct")
+    return bad
+
+
+EXCEPTIONS = os.path.join(ROOT, "link-exceptions.txt")
+
+
+def read_exceptions():
+    """Known dangling links, one per line: source :: target :: reason.
+
+    A link listed here is reported as known rather than as a warning, so the warning
+    count only carries things that can be fixed. The reason is free text and is shown
+    with the entry.
+    """
+    out = {}
+    if not os.path.exists(EXCEPTIONS):
+        return out
+    for line in open(EXCEPTIONS, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        parts = [p.strip() for p in line.split("::")]
+        if len(parts) < 2:
+            continue
+        out[(parts[0], parts[1])] = parts[2] if len(parts) > 2 else ""
+    return out
+
+
+def resolve_link(dirpath, clean):
+    """Where a relative link lands, allowing it to escape this repository's root.
+
+    These skills were written one directory deeper upstream: a skill lived at
+    .claude/skills/<name>/SKILL.md, so ../../../templates/x.md landed on the upstream
+    repository root. Vendored here at skills/<name>/SKILL.md the same link climbs one
+    level above our root. Rather than edit vendored text, a link that escapes the root
+    is resolved against the root: the leading ../ that go above it are dropped and the
+    remainder is joined to ROOT. That is where the file the author meant lives here.
+    """
+    depth = 0 if os.path.abspath(dirpath) == os.path.abspath(ROOT) else len(
+        os.path.relpath(dirpath, ROOT).split(os.sep))
+    parts = clean.split("/")
+    ups = 0
+    for part in parts:
+        if part == "..":
+            ups += 1
+        else:
+            break
+    if ups > depth:
+        return os.path.join(ROOT, "/".join(parts[ups:]))
+    return os.path.normpath(os.path.join(dirpath, clean))
+
 
 def check_links():
-    skip_prefixes = ("http://", "https://", "mailto:", "#", "tel:")
+    skip_prefixes = SCHEMES + ("#",)
+    exceptions = read_exceptions()
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d != ".git"]
         for fn in filenames:
@@ -84,15 +197,16 @@ def check_links():
             except OSError:
                 continue
             for target in LINK.findall(text):
-                if target.startswith(skip_prefixes) or "{" in target:
+                if not looks_like_path(target):
                     continue
                 clean = target.split("#", 1)[0]
-                if not clean:
-                    continue
-                resolved = os.path.normpath(os.path.join(dirpath, clean))
+                resolved = resolve_link(dirpath, clean)
                 if not os.path.exists(resolved):
                     rel = os.path.relpath(fp, ROOT)
-                    warnings.append(f"{rel}: link does not resolve -> {target}")
+                    if (rel, target) in exceptions:
+                        known.append(f"{rel}: link does not resolve -> {target} ({exceptions[(rel, target)]})")
+                    else:
+                        warnings.append(f"{rel}: link does not resolve -> {target}")
 
 
 def check_provenance(dirs):
@@ -108,6 +222,9 @@ def check_provenance(dirs):
             errors.append(f"{d}: has ORIGIN.md but no LICENSE-UPSTREAM")
 
 
+if "--self-test" in sys.argv:
+    sys.exit(1 if self_test() else 0)
+
 dirs = skill_dirs()
 check_skill_md(dirs)
 check_index(dirs)
@@ -115,9 +232,11 @@ check_provenance(dirs)
 check_links()
 
 print(f"skills found: {len(dirs)}")
+for k in known:
+    print(f"known: {k}")
 for w in warnings:
     print(f"warning: {w}")
 for e in errors:
     print(f"error: {e}")
-print(f"{len(errors)} errors, {len(warnings)} warnings")
+print(f"{len(errors)} errors, {len(warnings)} warnings, {len(known)} known")
 sys.exit(1 if errors else 0)

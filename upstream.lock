@@ -298,6 +298,15 @@ pedrohcgs/claude-code-my-workflow:
       path: .claude/skills/stata-replication
       files: 2
 
+    - vendored: skills/audit-reproducibility
+      path: .claude/skills/audit-reproducibility
+      files: 4
+    - vendored: skills/review-paper
+      path: .claude/skills/review-paper
+      files: 1
+    - vendored: skills/capture-environment
+      path: .claude/skills/capture-environment
+      files: 1
 poemswe/co-researcher:
   commit: a26f273b7eea68d9a05d3b93635f11b6314608a4
   licence: MIT
@@ -419,6 +428,9 @@ fkguo/nullius:
       path: skills/idea-posterior
       files: 44
 
+    - vendored: skills/numerical-reliability-gate
+      path: skills/numerical-reliability-gate
+      files: 7
 mronkko/claude-academic-research:
   commit: 9f4c4c1b892b67205feb8cecb5b29f3a4aa12146
   licence: MIT

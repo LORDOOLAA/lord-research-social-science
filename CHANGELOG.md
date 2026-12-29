@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.0.3 - 2026-12-29
+
+Core `b6f4a14` carried down from the shared pipeline: a checker that reads links the way a reader does, the six house rules the skills cite, two templates, four more skills, and one exceptions file that says what will never resolve and why.
+
+- `scripts/check_repo.py`: a link is now flagged only when the text looks like a path, so prose and code fragments stop counting as defects. A relative link that escapes the repository root resolves against the root, which is where the file the author meant lives here. The checker reads `link-exceptions.txt` and reports those separately, so its last line reads "N errors, M warnings, K known".
+- `rules/`: six documents the vendored skills cite and the pipeline needs, written here rather than copied, each stating the rule the skill uses and naming the upstream file it stands in for: simulation conventions, R conventions, Stata conventions, confidential data, replication protocol, post-flight verification.
+- `templates/`: `decision-record.md` and `passport-template.yaml`, vendored verbatim from `pedrohcgs/claude-code-my-workflow` at `fe707746` with `templates/ORIGIN.md`.
+- `skills/audit-reproducibility`, `skills/review-paper`, `skills/capture-environment`: three skills the pipeline names as steps, vendored with `ORIGIN.md` and `LICENSE-UPSTREAM` from `pedrohcgs/claude-code-my-workflow` at `fe707746`.
+- `skills/numerical-reliability-gate`: the gate a number has to pass before it enters a claim, vendored from `fkguo/nullius` at `3188486f1eaf`.
+- `link-exceptions.txt`: every link that will never resolve inside the repository, one line each with the reason, so the warning count stays a count of real defects.
+- `skills.json`: 135 entries where it had 131, `core_commit` now `b6f4a143e0de88b9ad416dccabf69935065f77d3`.
+- `CREDITS.md`: the four new skills and their upstream rows, and the summary line moved to 111 vendored.
+- `README.md`: the core commit pin, and nothing else.
+
 ## v1.0.2 - 2026-12-29
 
 Core `15403be` carried down from the shared pipeline: three new skills, guard scripts in four review-panel seats, and the document that explains how the three fit together.

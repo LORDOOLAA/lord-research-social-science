@@ -1,6 +1,6 @@
 {
   "repository": "lord-research-social-science",
-  "core_commit": "15403beb72fd8040e8bab6fa35b6fd0b1e7aa45b",
+  "core_commit": "b6f4a143e0de88b9ad416dccabf69935065f77d3",
   "field_upstream": {
     "repository": "K-Dense-AI/scientific-agent-skills",
     "commit": "e4e38c16181e688f379e7fbe287a9fae882b447d",
@@ -8,8 +8,8 @@
   },
   "generated": "2026-12-28",
   "counts": {
-    "total": 151,
-    "lifecycle": 131,
+    "total": 155,
+    "lifecycle": 135,
     "field": 20
   },
   "how_to_read": "One entry per skill. stage is where it sits in the pipeline; input is what it needs to start; hands is the artefact the next stage consumes; cannot is the boundary, stated so a router does not use it for the wrong job. Descriptions are the skill's own frontmatter; input, hands and cannot are written by hand because the frontmatter does not carry them.",
@@ -1386,6 +1386,42 @@
       "input": "a proposal and the recorded artefacts",
       "hands": "an accept or reject verdict with the commands, exit codes and output behind it",
       "cannot": "does not re-run the agent, so it cannot measure a run's length or prove an agent will follow the edit"
+    },
+    {
+      "name": "audit-reproducibility",
+      "path": "skills/audit-reproducibility",
+      "stage": "review",
+      "what": "Cross-checks every numeric claim in a manuscript against the outputs the analysis actually produced, and reports pass, fail or unverifiable for each one.",
+      "input": "a manuscript and the output directory of the analysis",
+      "hands": "a per-claim audit table: the number, the output it came from, the verdict",
+      "cannot": "does not re-run the analysis and does not judge whether the specification was right"
+    },
+    {
+      "name": "review-paper",
+      "path": "skills/review-paper",
+      "stage": "review",
+      "what": "Writes the review a top-journal referee would write, in three modes: a single pass, an adversarial critic-and-fixer loop, or a simulated peer review for a named journal.",
+      "input": "a manuscript",
+      "hands": "a structured referee report with majors, minors and a recommendation",
+      "cannot": "does not rewrite the paper, and does not replace the nine-seat panel"
+    },
+    {
+      "name": "capture-environment",
+      "path": "skills/capture-environment",
+      "stage": "ship",
+      "what": "Snapshots the computational environment behind a result: detects the R, Stata and Python stack and emits the lockfiles a replication package needs.",
+      "input": "a project directory",
+      "hands": "lockfiles and a short environment record",
+      "cannot": "does not install the environment, and does not verify that the locked versions reproduce the numbers"
+    },
+    {
+      "name": "numerical-reliability-gate",
+      "path": "skills/numerical-reliability-gate",
+      "stage": "analysis",
+      "what": "Certifies that a number entering a manuscript or a claim passed the numerical discipline it needs: convergence, conditioning, precision and independent reproduction, recorded in a reliability matrix.",
+      "input": "a computed result and its setup",
+      "hands": "a pass, fail or unverifiable verdict per number, with the evidence",
+      "cannot": "does not fix the computation, and does not decide whether the estimand is the right one"
     }
   ],
   "field_sources": [

@@ -1,0 +1,39 @@
+# Links that will never resolve inside this repository, one per line:
+#   source path :: target :: reason
+# scripts/check_repo.py reports these as known, separately from warnings.
+
+skills/idea-posterior/tests/fixtures/detailed_reasoning_sample.md :: reference-note.md :: test fixture, the link is intentionally dangling
+skills/launch/references/tracker-issues.md :: /tmp/qualitative_comparison.png :: absolute example path inside a GitHub issue template
+skills/audit-reproducibility/SKILL.md :: ../../rules/summary-parity.md :: upstream rules file this skill cites, not carried here
+skills/audit-reproducibility/SKILL.md :: ../../hooks/claim-reconcile.py :: upstream repository file this skill cites, not carried here
+skills/audit-reproducibility/SKILL.md :: ../review-r/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/audit-reproducibility/SKILL.md :: ../diagnose/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/audit-reproducibility/SKILL.md :: ../replication-package/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/audit-reproducibility/SKILL.md :: ../disclosure-check/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/review-paper/SKILL.md :: ../respond-to-referees/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/review-paper/SKILL.md :: ../qa-quarto/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/review-paper/SKILL.md :: ../../rules/model-routing.md :: upstream rules file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../rules/cross-artifact-review.md :: upstream rules file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../qa-quarto/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/review-paper/SKILL.md :: ../../rules/orchestrator-protocol.md :: upstream rules file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../references/orchestration-schemas.md :: upstream repository file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../rules/summary-parity.md :: upstream rules file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../rules/orchestrator-protocol.md :: upstream rules file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../references/orchestration-schemas.md :: upstream repository file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../references/finding-schema.json :: upstream repository file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../../references/orchestration-schemas.md :: upstream repository file this skill cites, not carried here
+skills/review-paper/SKILL.md :: ../replication-package/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/review-paper/SKILL.md :: ../disclosure-check/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/review-paper/SKILL.md :: ../seven-pass-review/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/talk-builder/README.md :: ../../CHANGELOG.md#040--2026-05-10 :: this repository has no CHANGELOG.md; the vendored README points at its upstream changelog
+skills/information-retrieval/msearch/SKILL.md :: ../../research-skills/discovery/literature-review.md :: document from the skill's upstream repository, not carried here
+skills/numerical-reliability-gate/SKILL.md :: ../derivation-verify/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../derivation-verify/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../julia-perf/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../review-swarm/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../research-harness/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../research-harness/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../review-swarm/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../research-harness/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/numerical-reliability-gate/SKILL.md :: ../research-harness/SKILL.md :: sibling skill in the upstream repository, not vendored here
+skills/derivation-verify/SKILL.md :: ../research-team/SKILL.md :: not carried, upstream only: 276 files for a skill that assumes a team of parallel agents, which the review panel already covers; the pipeline cannot run it
