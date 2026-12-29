@@ -77,12 +77,20 @@ Establish, and write into `panel/<date>/intake.md`:
 ```
 python3 -I <panel>/vendor/science-skill/skills/mock-review/scripts/review_pack.py \
   pack --repo <manuscript-dir> --out panel/<date> \
-  --manuscript main.tex --manuscript supplement.pdf \
+  --manuscript main.tex supplement.pdf \
   --roles section,statistics,novelty,reproducibility,figures,citations,writing
 ```
 
-Pass every entry file with `--manuscript`, or `PIN.json` records no manuscript
-hashes and the pin covers only the git HEAD. Read `MANIFEST.md` afterwards and check the section listing files whose names
+List every entry file after one `--manuscript`, with paths relative to the
+repository root. The flag takes all the paths that follow it, so a second
+`--manuscript` replaces the first and pins only the last file: the rest of the
+paper's line numbers then mean nothing. Leave the flag out and the script guesses
+from the top level of the repository only, which pins nothing for a paper kept in
+`paper/`. In both cases `PIN.json` records fewer hashes than you have entry files,
+and a line number that points at an unpinned file cannot be checked, so compare the
+`manuscripts pinned:` line of the script's own output against your entry files
+before dispatching. `--exclude` takes a list
+the same way: one flag, several patterns. Read `MANIFEST.md` afterwards and check the section listing files whose names
 look like author notes. Anything that is the author's own commentary on this
 manuscript (earlier reviews, revision plans, "what I changed" notes) is excluded
 and the pack is rebuilt with `--exclude`. Public project notes that a real

@@ -87,4 +87,4 @@ Two sources named in the planning below did not ship: `borghei/Claude-Skills` fo
 
 ## Field layer added for this area
 
-This repository also vendors 28 field skills from `K-Dense-AI/scientific-agent-skills` at `e4e38c16181e688f379e7fbe287a9fae882b447d` (MIT), listed in `CREDITS.md` and pinned in `upstream.lock`. The lifecycle pins above are the shared pipeline at core commit `d67fd6b`.
+This repository also vendors 28 field skills from `K-Dense-AI/scientific-agent-skills` at `e4e38c16181e688f379e7fbe287a9fae882b447d` (MIT), listed in `CREDITS.md` and pinned in `upstream.lock`. The lifecycle pins above are the shared pipeline at core commit `5d2103f`.

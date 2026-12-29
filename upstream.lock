@@ -1,6 +1,6 @@
 # Upstream pins for every vendored skill. Generated 2026-12-28.
 # One block per source repository: commit, licence, date checked, vendored paths.
-# The lifecycle pins are those of the shared pipeline at core commit d67fd6b.
+# The lifecycle pins are those of the shared pipeline at core commit 5d2103f.
 # To update: fetch the new commit, diff against the vendored copy, re-copy if it matters,
 # bump commit and checked, then update CREDITS.md. The sync job reads this file.
 
