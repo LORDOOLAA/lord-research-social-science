@@ -11,6 +11,7 @@ The twenty field skills are vendored from public repositories, unchanged, with t
 ```bash
 git clone https://github.com/LORDOOLAA/lord-research-social-science
 cd lord-research-social-science
+python3 skills/capability-profile/scripts/profile.py --init        # writes capabilities.yaml
 python3 skills/capability-profile/scripts/profile.py --interview   # the entry interview, eleven questions
 python3 skills/capability-profile/scripts/profile.py --check       # blocks on anything unanswered
 python3 skills/capability-profile/scripts/profile.py --route       # which journey, and how deep the study can go
