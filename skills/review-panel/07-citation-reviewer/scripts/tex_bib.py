@@ -105,6 +105,20 @@ def entry_from(key, label, raw):
         acronym = am.group(1)
         rest = rest[: am.start()] + rest[am.end():]
 
+    # Volume(issue) and pages. A journal entry carries them whether or not the journal name
+    # is emphasised, and they are the fields a citation audit checks hardest.
+    vol = num = pages = ""
+    pm = re.search(
+        r"(?<![\w.])(?P<vol>\d{1,4})\s*(?:\((?P<num>[^)]{1,12})\))?\s*,\s*"
+        r"(?P<pages>[A-Za-z]?\d{1,6}(?:\s*[-\u2013]\s*[A-Za-z]?\d{1,6})?|e\d{3,7})",
+        rest,
+    )
+    if pm:
+        vol = pm.group("vol")
+        num = (pm.group("num") or "").strip()
+        pages = pm.group("pages")
+        rest = (rest[: pm.start()] + rest[pm.end():]).strip(" .,;")
+
     arxiv = ARXIV.search(raw)
     doi = DOI.search(raw)
     if arxiv:
@@ -115,6 +129,18 @@ def entry_from(key, label, raw):
     if year:
         fields["year"] = year
 
+    # Identifiers are not part of the venue name, and a plain-text journal line usually ends
+    # with one: "Journal of Things, 12(3), 45-67. doi:10.1000/xyz".
+    rest = re.sub(r"\bdoi:\s*\S+", " ", rest, flags=re.I)
+    rest = re.sub(r"https?://\S+", " ", rest)
+    rest = re.sub(r"\barXiv:\s*\S+", " ", rest, flags=re.I)
+    plain = re.sub(r"[,\s]+$", "", re.sub(r"\s+", " ", one_line(rest))).strip(" .,;")
+    # A page range with no volume, which is how a conference paper is written.
+    pp = re.search(r",\s*([A-Za-z]?\d{1,6}(?:\s*[-\u2013]\s*[A-Za-z]?\d{1,6})?)\s*\.?$", plain)
+    if pp and not pages:
+        pages = pp.group(1)
+        plain = plain[: pp.start()].strip(" .,;")
+
     if CONFERENCE.search(venue) or (acronym and not venue):
         kind = "inproceedings"
         if venue:
@@ -122,8 +148,25 @@ def entry_from(key, label, raw):
     elif venue:
         kind = "article"
         fields["journal"] = bib_escape(venue)
+    elif plain and CONFERENCE.search(plain):
+        kind = "inproceedings"
+        fields["booktitle"] = bib_escape(re.sub(r"^In\s+", "", plain))
+    elif plain and (vol or pages) and re.search(r"[A-Za-z]", plain):
+        # No emphasis, but a volume or a page range: this is a journal reference written in
+        # plain text. Without that evidence the name alone could be a publisher or a series,
+        # so it stays misc rather than becoming an article with the wrong journal.
+        kind = "article"
+        fields["journal"] = bib_escape(plain)
     else:
         kind = "misc"
+        if plain:
+            warnings.append("no venue: %r was not recognised as a journal or a conference" % plain[:60])
+    if vol:
+        fields["volume"] = vol
+    if num:
+        fields["number"] = num
+    if pages:
+        fields["pages"] = pages
     if acronym and acronym not in fields.get("booktitle", ""):
         fields["note"] = acronym
     if label and not fields.get("author"):
@@ -136,8 +179,8 @@ def to_bib(entries):
     out = []
     for kind, key, fields in entries:
         lines = [f"@{kind}{{{key},"]
-        for name in ("author", "title", "journal", "booktitle", "year", "eprint",
-                     "archivePrefix", "doi", "note"):
+        for name in ("author", "title", "journal", "booktitle", "volume", "number", "pages",
+                     "year", "eprint", "archivePrefix", "doi", "note"):
             if fields.get(name):
                 lines.append(f"  {name} = {{{fields[name]}}},")
         lines.append("}")
@@ -166,8 +209,32 @@ SELF_TEST = [
     ("no author of that shape is kept as written", "The Committee ", "The Committee"),
 ]
 
+ENTRY_TEST = [
+    ("a plain-text journal reference becomes an article",
+     "Doe, A. (2019). A result. Journal of Things, 12(3), 45-67.",
+     ("article", {"journal": "Journal of Things", "volume": "12", "number": "3", "pages": "45-67"})),
+    ("an emphasised journal reference becomes an article",
+     "Doe, A. (2019). A result. \\emph{Journal of Things}, 12(3), 45-67.",
+     ("article", {"journal": "Journal of Things", "volume": "12", "number": "3", "pages": "45-67"})),
+    ("a conference reference stays a conference paper",
+     "Roe, R. (2018). Another result. In Proceedings of the 12th Conference, 1-9.",
+     ("inproceedings", {"booktitle": "Proceedings of the 12th Conference", "pages": "1-9"})),
+    ("a book with no volume or pages stays misc",
+     "Poe, E. (2017). A book. MIT Press.",
+     ("misc", {})),
+]
+
 def self_test():
     failed = 0
+    for name, raw, (kind_want, fields_want) in ENTRY_TEST:
+        kind, fields, _ = entry_from("k", "", raw)
+        if kind != kind_want:
+            failed += 1
+            print("FAIL %s: kind %r, wanted %r" % (name, kind, kind_want))
+        for k, v in fields_want.items():
+            if fields.get(k) != v:
+                failed += 1
+                print("FAIL %s: %s is %r, wanted %r" % (name, k, fields.get(k), v))
     for name, given, want in SELF_TEST:
         got = parse_authors(given)
         if got != want:
@@ -176,7 +243,8 @@ def self_test():
         if "and and" in got:
             failed += 1
             print("FAIL %s: doubled separator in %r" % (name, got))
-    print("%d/%d passed" % (len(SELF_TEST) - failed, len(SELF_TEST)))
+    total = len(SELF_TEST) + len(ENTRY_TEST)
+    print("%d/%d passed" % (total - failed, total))
     return 1 if failed else 0
 
 def main():

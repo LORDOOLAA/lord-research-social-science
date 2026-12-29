@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.6 - 2026-12-29
+
+Core `c739830` carried down from the shared pipeline: the LaTeX bibliography conversion keeps the fields a citation audit actually checks.
+
+- `skills/review-panel/07-citation-reviewer/scripts/tex_bib.py`: volume, number and pages are read from a reference whether or not the journal name is emphasised. Before this, a plain-text journal reference came out `@misc` with no venue, so the audit had no journal to compare against; a conference reference came out the same way. A plain-text name now becomes the journal only when a volume or a page range proves it is one, and stays `@misc` with a "no venue" line in the summary when it does not, because a name on its own could be a publisher or a series. A conference paper with a page range becomes `@inproceedings` with its booktitle and pages. DOI, URL and arXiv strings are stripped before the venue name is taken, so they no longer end up inside the journal field.
+- `skills/review-panel/07-citation-reviewer/SKILL.md`: says what the conversion keeps, and that "no venue" in the summary is a finding to look at rather than a gap.
+- `tex_bib.py --self-test`: nine cases where it had five, four of them at the entry level, covering a plain journal reference, an emphasised one, a conference reference, and a book that must stay `@misc`.
+- `skills.json` and `README.md`: the core commit pin, and nothing else.
+
 ## v1.0.5 - 2026-12-29
 
 Core `6bd840f` carried down from the shared pipeline: the citation seat can now read a LaTeX bibliography, and it audits in batches that finish instead of one run that hangs.

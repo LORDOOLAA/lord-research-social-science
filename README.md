@@ -4,7 +4,7 @@ Twenty agent skills for an empirical social-science project, on top of the share
 
 It is for work with human subjects or human data: an economics or political-science paper, a psychology experiment, a survey study, an education or management thesis, a qualitative interview study. The design carries the paper in this field, so the pipeline is weighted towards identification, pre-analysis plans and the replication package rather than towards new estimators.
 
-The twenty field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The lifecycle skills are the shared pipeline at core commit `6bd840f` (6bd840fde447b20462e405770abaa3dce3d43a3a).
+The twenty field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The lifecycle skills are the shared pipeline at core commit `c739830` (c739830af0f44ce207617595c071aff4bb3f505c).
 
 ## Start
 

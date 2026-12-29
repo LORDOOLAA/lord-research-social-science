@@ -29,6 +29,13 @@ python3 -I scripts/tex_bib.py main.tex --check work/refs.bib    # every key in, 
 `--check` exits 1 if a key went missing, so run it before anything else. A paper
 whose bibliography is already a `.bib` skips both lines.
 
+The conversion keeps the fields the audit needs. A journal reference comes out
+`@article` with its journal, volume, number and pages whether the journal name was
+emphasised or written plainly, and a conference paper comes out `@inproceedings`
+with its booktitle and pages. A reference it cannot classify stays `@misc` and is
+listed as "no venue" in the summary, which is a finding to look at rather than a
+silent gap: a `@misc` entry has no journal for the audit to compare against.
+
 ```
 # parse the reference list and the in-text citations
 python3 -I ../../citation-audit/scripts/cv.py extract work/refs.bib --out work/refs.json
