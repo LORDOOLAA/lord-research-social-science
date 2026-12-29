@@ -1,10 +1,10 @@
 # lord-research-social-science
 
-The full research lifecycle plus the skills an empirical social-science project runs on: causal design, experiments and surveys, qualitative coding, and the replication package a journal now asks for.
+Twenty agent skills for an empirical social-science project, on top of the 128-skill research pipeline: causal design, randomised experiments, surveys and measurement, qualitative coding, and the replication package a journal now asks for.
 
-For A project with human subjects or human data: an economics or political-science paper, a psychology experiment, a survey study, an education or management thesis, a qualitative interview study.
+It is for work with human subjects or human data: an economics or political-science paper, a psychology experiment, a survey study, an education or management thesis, a qualitative interview study. The design carries the paper in this field, so the pipeline is weighted towards identification, pre-analysis plans and the replication package rather than towards new estimators.
 
-This repository is self-contained: 20 field skills plus 128 lifecycle skills, all in `skills/`. It carries the shared pipeline at core commit `5d2103f` (5d2103f352596a5cafe91886802c20c6b7b75a2b).
+The twenty field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The 128 lifecycle skills are the shared pipeline at core commit `5d2103f` (5d2103f352596a5cafe91886802c20c6b7b75a2b).
 
 ## Start
 
@@ -30,26 +30,26 @@ Then follow the route it prints. If you already have a research question, ideati
 
 | Skill | What it does |
 |---|---|
-| `aer-identification` | Use when selecting, implementing, or stress-testing the causal identification strategy for an empirical economics manuscript —... |
-| `aer-replication` | Use when assembling the AEA Data and Code Availability deposit for an AER, AER:Insights, or AEJ acceptance, writing the README, or auditing a... |
-| `aer-robustness` | Use when the main empirical results exist but the manuscript lacks the robustness, heterogeneity, mechanism, and placebo checks that AER referees... |
-| `codebook-construct` | Drafts or normalizes a qualitative-research codebook for content analysis, in any of three modes. Use deductive mode to derive codes from a... |
-| `difference-in-differences` | Causal inference with treatment/control groups over time. Use when user mentions: treatment effects, policy evaluation, pre/post comparison, parallel... |
-| `irr-report` | Computes inter-rater reliability metrics (percent agreement, Cohen's κ, Krippendorff's α with bootstrap CI) from two or more coders' coding CSVs and... |
-| `likert-analysis` | Analyzes Likert and other rating-scale items from a CSV: full distributions, top-2 and bottom-2 box with Wilson intervals, medians and means with... |
-| `maxdiff-design` | Builds or checks a balanced MaxDiff (best-worst scaling) experimental design: items per set, sets per respondent and versions, exact BIBDs from... |
-| `mixed-methods-instrument-design` | 基于同一项研究的研究目的、研究问题、理论框架与人群设计，协同产出彼此对齐的量化问卷/调查表和质性访谈提纲时使用；也可在用户明确要求时把经审核的问卷创建为问卷星未发布草稿并继续管理。触发信号包括“问卷和访谈一起设计”“根据研究思路同步出调查问卷与访谈提纲”“混合方法研究工具”“不同人群分别做问卷和访谈... |
-| `rct-core-design` | Design randomized controlled trials for causal inference. Use when user mentions: randomized evaluation, RCT, field experiment, randomized... |
-| `rct-data-analysis` | Analyze data from randomized controlled trials. Use when user mentions: treatment effects, ITT analysis, LATE, TOT, compliance analysis, attrition,... |
-| `rct-ethics-registration` | Handle ethical requirements, IRB approval, trial registration, and pre-analysis plans for RCTs. Use when user mentions: research ethics, IRB,... |
-| `rct-power-calculations` | Calculate statistical power and sample sizes for RCTs. Use when user mentions: power analysis, sample size calculation, minimum detectable effect,... |
-| `rct-randomization` | Implement randomization methods for RCTs. Use when user mentions: random assignment, treatment allocation, stratification, blocking, permutation... |
-| `replication-package` | Assemble a submission-ready replication package to the AEA Data and Code Availability Standard (DCAS) / openICPSR / Social Science Reproduction... |
-| `saturation-assess` | Assesses whether a declared stopping rule was actually met, against real coded data. Use this skill after codebook-apply has produced codings and a... |
-| `survey-bias-check` | Reviews a survey or questionnaire for question wording and design problems: leading, loaded, double-barreled, assumptive and hypothetical questions,... |
-| `survey-sample-size` | Calculates survey sample size: how many responses are needed for a margin of error and confidence level, a power analysis to compare two groups... |
-| `survey-weighting` | Weights a survey sample to known population totals by raking (iterative proportional fitting) or cell weighting: reads target margins, rakes to a... |
-| `thematic-analysis` | Conduct rigorous thematic analysis (TA) of qualitative data following Braun and Clarke's (2006) six-phase framework. Use whenever the user mentions... |
+| `aer-identification` | Chooses and stress-tests the causal identification strategy for an empirical economics paper, from difference-in-differences to instrumental variables and regression discontinuity. |
+| `aer-replication` | Use when assembling the AEA Data and Code Availability deposit for an AER, AER:Insights, or AEJ acceptance, writing the README, or auditing a replication package before the AEA Data Editor review. |
+| `aer-robustness` | Use when the main empirical results exist but the manuscript lacks the robustness, heterogeneity, mechanism, and placebo checks that AER referees will demand. |
+| `codebook-construct` | Drafts or normalizes a qualitative-research codebook for content analysis, in any of three modes. |
+| `difference-in-differences` | Causal inference with treatment/control groups over time. |
+| `irr-report` | Computes inter-rater reliability from two or more coders' CSV files and reports where the coders disagreed. |
+| `likert-analysis` | Analyses Likert and other rating-scale items from a CSV: distributions, box percentages with intervals, medians and means, reverse-coded items and internal consistency. |
+| `maxdiff-design` | Builds or checks a balanced MaxDiff design, with the item, set and version counts and the balance checks that make it analysable. |
+| `mixed-methods-instrument-design` | Designs a questionnaire and an interview guide together, aligned to the same research question, framework and population. The skill's own instructions are written in Chinese. |
+| `rct-core-design` | Design randomized controlled trials for causal inference. |
+| `rct-data-analysis` | Analyze data from randomized controlled trials. |
+| `rct-ethics-registration` | Handle ethical requirements, IRB approval, trial registration, and pre-analysis plans for RCTs. |
+| `rct-power-calculations` | Calculate statistical power and sample sizes for RCTs. |
+| `rct-randomization` | Implement randomization methods for RCTs. |
+| `replication-package` | Assembles a replication package that meets the AEA Data and Code Availability Standard: README, dataset manifest, computational requirements and the table and figure map. |
+| `saturation-assess` | Assesses whether a declared stopping rule was actually met, against real coded data. |
+| `survey-bias-check` | Reviews a survey for question-writing faults: leading, loaded, double-barrelled, assumptive and hypothetical questions, unbalanced scales and missing options. |
+| `survey-sample-size` | Calculates how many responses a survey needs for a margin of error, a two-group comparison, a subgroup analysis or a MaxDiff and conjoint design. |
+| `survey-weighting` | Weights a survey sample to known population totals by raking or cell weighting, and reports the design effect and effective sample size. |
+| `thematic-analysis` | Conduct rigorous thematic analysis (TA) of qualitative data following Braun and Clarke's (2006) six-phase framework. |
 
 ## What this repository does not cover
 
@@ -62,8 +62,8 @@ Then follow the route it prints. If you already have a research question, ideati
 
 Social science changes three things in the shared pipeline. The prior-art stage has to include a pre-analysis plan, not only a literature review, because the credibility of the design depends on the plan being fixed before the data arrive. The design stage turns on identification rather than on experiments alone: `aer-identification` and `difference-in-differences` sit where an ML project would put `metric-choice`. And the run stage is usually secondary data, so the reproducibility work shifts from seeds and configs to the replication package, codebook and disclosure of exclusions. The checkers that matter most are `number-audit` and `consistency-audit`, because the failure mode is a table that does not match the specification it claims to report.
 
-## Licence
+## Licence and credits
 
-MIT for the pipeline and for everything written for this repository (`LICENSE`, Copyright 2026 Adel Abbas). The vendored skills keep their own licences: 20 MIT for the 20 field skills, and MIT or Apache-2.0 for the lifecycle skills, each recorded in `CREDITS.md` and `upstream.lock`, with `ORIGIN.md` and `LICENSE-UPSTREAM` in every vendored folder. Nothing vendored has been modified.
+MIT for the 21 skills written for the pipeline and for everything written for this repository (`LICENSE`, Copyright 2026 Adel Abbas). The vendored skills keep their own licences, MIT for all 20 field skills here and MIT or Apache-2.0 across the lifecycle layer; each one is recorded with its upstream commit in `CREDITS.md` and `upstream.lock`, and every vendored folder carries `ORIGIN.md` and `LICENSE-UPSTREAM`. Nothing vendored has been modified.
 
 Changes to this repository are listed in `CHANGELOG.md`.
