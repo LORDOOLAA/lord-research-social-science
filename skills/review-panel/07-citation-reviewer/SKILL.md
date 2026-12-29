@@ -15,14 +15,38 @@ repository's single citation verifier, at `skills/citation-audit/`. Its `SKILL.m
 has the full procedure and `scripts/cv.py` does the metadata and claim work. This
 file adds the referee's checks on top.
 
+**A LaTeX paper first.** The engine reads `.bib`, `.ris`, `.json`, `.docx`, `.pdf`,
+`.txt` and `.md`. It does not read `.tex`: handed the manuscript it reads the whole
+file as one reference list and returns the preamble as author names. On a
+14,000-word paper with 19 `\bibitem` entries that was 144 "references" and none of
+the real ones, exit 0, no warning. Convert the block first and check the keys:
+
+```
+python3 -I scripts/tex_bib.py main.tex --out work/refs.bib      # thebibliography -> .bib
+python3 -I scripts/tex_bib.py main.tex --check work/refs.bib    # every key in, every key out
+```
+
+`--check` exits 1 if a key went missing, so run it before anything else. A paper
+whose bibliography is already a `.bib` skips both lines.
+
 ```
 # parse the reference list and the in-text citations
-python3 -I ../../citation-audit/scripts/cv.py extract refs.bib --out work/refs.json
+python3 -I ../../citation-audit/scripts/cv.py extract work/refs.bib --out work/refs.json
 
 # audit: existence, metadata, retraction notices and citation links
-python3 -I ../../citation-audit/scripts/cv.py audit refs.bib \
+python3 -I ../../citation-audit/scripts/cv.py audit work/refs.bib \
   --refs work/refs.json --out work/audit --lang en
 ```
+
+**Audit in batches, and say what you did not reach.** The engine has no
+per-reference time limit, and one slow reference stops the whole run: those 19
+references never finished in 100 seconds, while the same list in batches of four
+came back in 6, 17, 12 and 8 seconds with one batch still hanging at 30. Split the
+`.bib` into batches of about five, give each batch a wall-clock `timeout`, keep the
+reports that came back, and record the batches that did not. A partial audit is a
+result; an empty audit reported as a clean one is not. `--offline` re-runs a batch
+from the stored responses and lists what is missing, which is the cheapest way to
+close one that timed out.
 
 The audit writes `report.md`, `audit.csv` and `audit.json`. It never edits the
 bibliography, and neither do you. For the claim-support pass, follow step 6 of

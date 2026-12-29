@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.5 - 2026-12-29
+
+Core `6bd840f` carried down from the shared pipeline: the citation seat can now read a LaTeX bibliography, and it audits in batches that finish instead of one run that hangs.
+
+- `skills/review-panel/07-citation-reviewer/scripts/tex_bib.py`: turns a LaTeX `thebibliography` block into a `.bib` the citation engine can read. Handed a `.tex` directly the engine does not fail, it reads the whole document as one reference list and returns the preamble as author names. `--check` compares the keys cited in the `.tex` against the keys in the `.bib`, so a key that never made it across is a finding rather than a silent gap.
+- `skills/review-panel/07-citation-reviewer/SKILL.md`: "A LaTeX paper first", which says to convert before auditing, and "Audit in batches, and say what you did not reach". The engine has no per-reference timeout, so a long list hangs: the same references in batches of about five came back in seconds where the whole list never finished. Each batch gets a wall-clock timeout, the reports that came back are kept, the batches that did not are recorded, and a partial audit is reported as a partial audit.
+- `tex_bib.py` also stops corrupting multi-author entries: "Doe, A. and Roe, R." came out as `author = {Doe, A. and and Roe, R.}`, because the name splitter took everything before the comma as a surname and so read the word "and" as part of the second one. The separator is now stripped before the names are rejoined, and `--self-test` runs the parser over the five shapes it actually meets.
+- `skills.json` and `README.md`: the core commit pin, and nothing else.
+
 ## v1.0.4 - 2026-12-29
 
 Core `__CORE__` carried down from the shared pipeline: the entry interview now asks which citation style the target requires, and the citation reviewer checks the form against it instead of checking only that a source exists.
