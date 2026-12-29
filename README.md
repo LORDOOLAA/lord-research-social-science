@@ -1,10 +1,10 @@
 # lord-research-social-science
 
-Twenty agent skills for an empirical social-science project, on top of the 128-skill research pipeline: causal design, randomised experiments, surveys and measurement, qualitative coding, and the replication package a journal now asks for.
+Twenty agent skills for an empirical social-science project, on top of the shared research pipeline: causal design, randomised experiments, surveys and measurement, qualitative coding, and the replication package a journal now asks for.
 
 It is for work with human subjects or human data: an economics or political-science paper, a psychology experiment, a survey study, an education or management thesis, a qualitative interview study. The design carries the paper in this field, so the pipeline is weighted towards identification, pre-analysis plans and the replication package rather than towards new estimators.
 
-The twenty field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The 128 lifecycle skills are the shared pipeline at core commit `5d2103f` (5d2103f352596a5cafe91886802c20c6b7b75a2b).
+The twenty field skills are vendored from public repositories, unchanged, with their upstream commits in `CREDITS.md`. The lifecycle skills are the shared pipeline at core commit `5d2103f` (5d2103f352596a5cafe91886802c20c6b7b75a2b).
 
 ## Start
 
