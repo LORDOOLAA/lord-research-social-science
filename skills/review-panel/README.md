@@ -143,6 +143,33 @@ its own verification step before reaching a verdict. The run, the misses and the
 fixes are in `validation/report.md` and `CHANGELOG.md`. The folder is evidence,
 not machinery: it can be removed without affecting the panel.
 
+## Where the findings actually come from
+
+Two runs on the same 12,000-word results paper, plus the two documented-problem
+papers in `validation/`, put a pattern on the record that a reader should know
+before trusting a verdict: the seats that found things were the ones whose
+checklist ends in a number recomputed, a record opened or a file run.
+
+The statistics and figures seats found nothing by reading that paper. Every wrong
+number in it was found by a reviewer who left the seat, wrote a few lines against
+the artefact and compared what came out with what the text said; six of the eight
+known-wrong numbers came from those recomputations. The seats that judge rather
+than compute were the thin ones: the novelty seat cannot open the candidates it
+names, so its verdict is "not found within these queries" rather than a
+comparison, and the writing seat returns the same three findings on any
+manuscript.
+
+Read that as the panel's shape rather than a list of bugs. A checklist that ends
+in "recompute this and compare" produces findings. A checklist that ends in
+"consider whether" produces impressions, and this panel's own rules say an
+impression is not a finding. When a run comes back thin, the first question is
+which seats had something to execute, not whether the paper was clean.
+
+What that implies is not yet in the seats: a stated computation from the paper,
+run against the artefact, with the paper's number printed beside the computed
+one. Until it is, an honest report says which numbers were recomputed and which
+were only read.
+
 ## What the panel cannot do
 
 - **It is not peer review.** It cannot tell an author what a specific editor or

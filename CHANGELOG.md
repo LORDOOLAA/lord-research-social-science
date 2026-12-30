@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.7 - 2026-12-30
+
+Core `74c0a24` carried down from the shared pipeline: the review panel's README now says where its findings actually come from.
+
+- `skills/review-panel/README.md`: a new section, "Where the findings actually come from". Two runs on the same results paper and the two documented-problem papers in `validation/` put a pattern on the record: the seats that found things were the ones whose checklist ends in a number recomputed, a record opened or a file run. The statistics and figures seats found nothing by reading; six of the eight known-wrong numbers came from reviewers who left the seat, wrote a few lines against the artefact and compared what came out with what the text said. The novelty seat cannot open the candidates it names, so its verdict is "not found within these queries"; the writing seat returns the same three findings on any manuscript.
+- The section also says what follows from it and is not yet in the seats: a stated computation from the paper, run against the artefact, with the paper's number printed beside the computed one. Until that exists, an honest report says which numbers were recomputed and which were only read.
+- Nothing else changed. No skill, script, `skills.json` entry or checker behaviour.
+
 ## v1.0.6 - 2026-12-29
 
 Core `c739830` carried down from the shared pipeline: the LaTeX bibliography conversion keeps the fields a citation audit actually checks.
