@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.8 - 2026-12-31
+
+Core `c48a990` carried down from the shared pipeline: the statistics and figures seats recompute the arithmetic instead of asserting it.
+
+- `skills/review-panel/03-statistics-reviewer/scripts/recompute.py`: does the arithmetic a paper asks a reader to trust. Given the numbers a paper reports, it computes what they imply, prints the arithmetic, and exits 1 when a reported value does not follow from the values it was derived from. It covers a p value from a test statistic and its degrees of freedom, a percentage from a count and a total, a sign test, a standard error from an SD and an n, a confidence-interval half-width, the degrees of freedom a design implies, and whether a set of parts adds up to the stated total. A reported value may be a number or an inequality such as "<0.001", and an inequality passes only when the computed value satisfies it.
+- `skills/review-panel/03-statistics-reviewer/SKILL.md` and `skills/review-panel/06-figures-tables-reviewer/SKILL.md`: both seats now say to run the recomputation and report the arithmetic beside the paper's number, rather than asserting that a figure or a table is consistent. The panel README said this was missing; this is the seat that had something to execute.
+- `recompute.py --self-test` covers the distributions and each check kind, and a failing fixture exits 1.
+
 ## v1.0.7 - 2026-12-30
 
 Core `74c0a24` carried down from the shared pipeline: the review panel's README now says where its findings actually come from.

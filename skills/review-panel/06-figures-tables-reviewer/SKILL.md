@@ -38,6 +38,13 @@ printed small or read in a list.
 - **What is the error bar?** SD, SEM, 95% CI, IQR, min-max, or nothing. If the
   caption does not say, that is a finding, and if the text says something
   different from the caption, that is a P0 on the display.
+- **Does the bar match the numbers behind it?** A bar drawn as SEM over SD 0.10
+  at n = 10 is 0.032; a 95% interval on 9 degrees of freedom is 0.072 either
+  side. Both follow from the SD and n the paper reports, so both can be checked
+  rather than estimated by eye: `../03-statistics-reviewer/scripts/recompute.py`
+  with a `sem` or `ci` check. A bar whose length is not the one its stated
+  meaning implies is a P0 on the display when the sentence citing it depends on
+  the difference it draws.
 - **What is the shading, the band, the dashed line?** Every visual element either
   is explained or is decoration.
 - **Is the transformation stated?** Log scale, normalisation, smoothing,
@@ -123,7 +130,9 @@ printed small or read in a list.
 - **The denominator.** A percentage with no stated denominator, or one that
   differs between rows of the same table, cannot be checked or compared. Recompute
   the ones you can: a percentage of an implied n that does not match the column
-  header is a P1.
+  header is a P1. `../03-statistics-reviewer/scripts/recompute.py` does the two
+  arithmetic checks a table always allows, a percentage against its counts and a
+  column against the total it should sum to, and prints the working.
 - **Significance markers** defined in the caption, with the test named.
 - **Empty cells** that mean zero, missing, or not applicable, and are not
   distinguished.

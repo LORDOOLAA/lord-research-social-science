@@ -246,6 +246,12 @@ when the analysis is too liberal for the claim being made.
   the reported p in a JSON file and run
   `scripts/pvalue_resolution.py claims.json`; it prints the arithmetic and exits
   1 when a claim is below the floor.
+- **A p that does not follow from its own statistic.** Every reported p is a
+  function of a statistic and its degrees of freedom, and the function is
+  checkable: t = 2.31 on 14 df is p = 0.037, chi-squared = 3.84 on 1 df is
+  p = 0.050, F(3,15) = 3.29 is p = 0.05. A p that disagrees with its own
+  statistic by more than the paper's rounding is a P1 at minimum, because one of
+  the two numbers is wrong and the sentence built on it may be wrong with them.
 - **The word "proves".** No test proves a hypothesis.
 
 ## Error bars and uncertainty
@@ -350,7 +356,24 @@ of:
 Arithmetic you can do from the paper is worth doing: sums that do not add,
 percentages that do not match the counts, degrees of freedom that imply a
 different n, a standard error inconsistent with the reported SD and n, an F
-statistic that does not match the means.
+statistic that does not match the means. Do it with a script rather than in your
+head. Write the numbers the paper reports into a JSON file and run
+`scripts/recompute.py checks.json`. It computes p from a statistic and its
+degrees of freedom (t, z, chi-squared or F, either tail), a one-sided sign test
+from a count of signs, SEM from SD and n, a confidence interval's half-width,
+the degrees of freedom a design implies, a percentage against its counts, and a
+column against the total it should sum to. It prints the arithmetic for each
+check and exits 1 naming the ones that do not hold, so the finding carries the
+numbers rather than an assertion. A check that passes is also worth a line in
+the report: it tells the editor which claims were verified rather than read.
+
+  {"checks": [{"kind": "p_from_statistic", "id": "T2a", "test": "t",
+               "statistic": 2.31, "df": 14, "sided": 2, "p": "0.037"},
+              {"kind": "sign_test", "id": "R2", "positive": 13, "n": 15, "p": "0.004"},
+              {"kind": "sem", "id": "E1", "sd": 0.124, "n": 15, "sem": "0.032"}]}
+
+`--self-test` checks the distribution functions against known critical values
+before you trust a verdict from them.
 
 ## Findings that are P0 by default
 
