@@ -1,0 +1,41 @@
+# The structural checks, run on every push to main and every pull request.
+#
+# Until now scripts/check_repo.py was a script a person remembered to run. It
+# checks that every skill directory has a SKILL.md, that skills.json and the tree
+# agree, that relative links resolve, and that every vendored folder carries its
+# ORIGIN.md and LICENSE-UPSTREAM. A broken link or a renamed folder is exactly the
+# kind of mistake that reaches a reader, so it should be the repository that
+# notices rather than the author.
+#
+# No secrets: this repository is public and a workflow that needs a token is a
+# workflow that breaks the first time the token rotates. It reads the checkout and
+# nothing else.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      # The checker's own self-test runs first inside the script, so a broken
+      # checker cannot pass by finding nothing.
+      - name: Run the structural checks
+        run: python3 scripts/check_repo.py
