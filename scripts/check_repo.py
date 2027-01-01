@@ -7,6 +7,15 @@ Checks, in order:
  3. every relative markdown link inside the repo resolves to a file in the repo
  4. every vendored folder carries ORIGIN.md and LICENSE-UPSTREAM
 
+A link inside a vendored file may legitimately point above the repository root,
+because the upstream project keeps that file one directory deeper than this one does.
+That is not a defect to fix by editing the file: the folder's ORIGIN.md claims the
+vendored copy is byte-identical to a named upstream commit, and one local edit ends
+that claim for every reader who checks. The mechanism is an entry in
+link-exceptions.txt that names the upstream, its commit and why the link escapes this
+repository. An exception with a reason is the intended answer; a rewritten vendored
+file is a quiet fork.
+
 It does not diff vendored files against their upstream commits: that needs a
 network clone of every source repository and belongs in the weekly sync job,
 not in CI. What it does catch is the class of mistake that breaks the repo for
