@@ -206,7 +206,7 @@ def check_links():
                     if (rel, target) in exceptions:
                         known.append(f"{rel}: link does not resolve -> {target} ({exceptions[(rel, target)]})")
                     else:
-                        warnings.append(f"{rel}: link does not resolve -> {target}")
+                        errors.append(f"{rel}: link does not resolve -> {target}")
 
 
 def check_provenance(dirs):

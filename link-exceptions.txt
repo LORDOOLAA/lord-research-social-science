@@ -37,3 +37,6 @@ skills/numerical-reliability-gate/SKILL.md :: ../review-swarm/SKILL.md :: siblin
 skills/numerical-reliability-gate/SKILL.md :: ../research-harness/SKILL.md :: sibling skill in the upstream repository, not vendored here
 skills/numerical-reliability-gate/SKILL.md :: ../research-harness/SKILL.md :: sibling skill in the upstream repository, not vendored here
 skills/derivation-verify/SKILL.md :: ../research-team/SKILL.md :: not carried, upstream only: 276 files for a skill that assumes a team of parallel agents, which the review panel already covers; the pipeline cannot run it
+skills/audit-reproducibility/SKILL.md :: ../../../templates/passport-template.yaml :: vendored from upstream, whose layout is one directory deeper than here; the file exists at templates/passport-template.yaml in this repository and the vendored copy is not edited
+skills/interview-me/SKILL.md :: ../../../templates/decision-record.md :: vendored from upstream, whose layout is one directory deeper than here; the file exists at templates/decision-record.md in this repository and the vendored copy is not edited
+skills/replication-package/SKILL.md :: ../../../templates/passport-template.yaml :: vendored from upstream, whose layout is one directory deeper than here; the file exists at templates/passport-template.yaml in this repository and the vendored copy is not edited
