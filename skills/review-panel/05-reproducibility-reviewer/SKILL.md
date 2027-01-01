@@ -17,9 +17,19 @@ describes, does the design manufacture the result). This file is the referee's
 pass: can a competent stranger rerun the paper from what is in front of them.
 
 ```
-python3 -I <panel>/vendor/science-skill/skills/experiment-integrity/scripts/integrity_scan.py \
+python3 -I <panel>/05-reproducibility-reviewer/scripts/scan_grouped.py \
   <code-dir> --out integrity/<date>
 ```
+
+The scan reports one row per hit, which is right for a tool and wrong for a
+reader: a bare `except` at twelve call sites reads as twelve problems. Run the
+scan through `scan_grouped.py` instead. It runs the vendored script unchanged and
+groups the hits by idiom, printing one line per idiom with the number of sites and
+the sites themselves, so the number you report is a count of things to look at
+rather than a count of call sites. On the composite fixture the scan's 12 leads
+are 7 idioms and 5 of the leads repeat one already listed; on a real paper it was
+30 leads on 18 files of which 24 were one idiom. The vendored script is not
+edited, because a local change to it is overwritten by the next vendor sync.
 
 The two passes answer different questions. The referee's pass asks "is this
 checkable". The deep audit asks "is this true". A paper can be perfectly

@@ -1,11 +1,18 @@
 # integrity-scan-no-dedupe: The integrity scan reports the same idiom once per hit
 
-State: **needs-guard**. Target: `skills/review-panel/vendor/science-skill`.
+State: **applied**. Target: `skills/review-panel/vendor/science-skill`.
 Seen in 2 run(s): 2026-12-28-composite-panel, 2026-12-28-threshold-panel. 2 event(s), 2 attempt(s) in the trace, 1 extra tool call(s).
 
 ## What the edit has to do
 
 Group identical idioms and print one line per idiom with its count.
+
+Guard: `skills/review-panel/05-reproducibility-reviewer/scripts/scan_grouped.py`  
+Replay check: `integrity-scan-grouped`
+
+The scan is vendored and stays byte-identical, so the grouping is a wrapper that runs it
+unchanged and groups the hits. On the composite fixture: 12 leads in 7 idioms on 6 files,
+5 leads repeating an idiom already listed.
 
 ## What blocks it
 

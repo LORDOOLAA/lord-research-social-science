@@ -1,0 +1,22 @@
+{
+ "id": "integrity-scan-grouped",
+ "proposal": "integrity-scan-no-dedupe",
+ "kind": "behaviour",
+ "what": "The reproducibility seat's grouped scan reports four call sites of one idiom as one lead with four sites, and reports three distinct idioms as three leads with none repeated.",
+ "proves": "The grouping separates the two shapes a real scan produces: a paper where the same bare `except` or `dict.get(k, 0)` recurs at many sites, which read as many findings and is one, and a paper where each hit is its own thing. It also proves the vendored scan still runs unchanged underneath, since the grouping reads its JSON.",
+ "does_not_prove": "That any lead is a defect. Every lead still has to be read in context, and a group of four sites can be one problem, four, or none. The grouping changes the reading cost, not the verdict.",
+ "cases": [
+  {
+   "name": "recorded shape: one idiom at four call sites",
+   "command": ["{skill}/05-reproducibility-reviewer/scripts/scan_grouped.py", "{fixtures}/integrity_repeated"],
+   "expect_exit": 0,
+   "expect_stdout": ["4 leads in 1 idiom on 1 file", "3 leads repeat an idiom already listed"]
+  },
+  {
+   "name": "control: three distinct idioms, none repeated",
+   "command": ["{skill}/05-reproducibility-reviewer/scripts/scan_grouped.py", "{fixtures}/integrity_distinct"],
+   "expect_exit": 0,
+   "expect_stdout": ["3 leads in 3 idioms on 1 file", "0 leads repeat an idiom already listed"]
+  }
+ ]
+}

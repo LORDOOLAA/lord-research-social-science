@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.9 - 2027-01-01
+
+Core `6e1e0f2` carried down from the shared pipeline: a link that does not resolve is now an error, the exceptions file is the documented way to say why one is deliberate, and the reproducibility seat groups its integrity leads by idiom.
+
+- `scripts/check_repo.py`: an unresolvable relative link is reported as an error rather than a warning, unless `link-exceptions.txt` carries an entry for it. The file's own header now says why: a vendored file may legitimately point above the repository root, because upstream keeps it one directory deeper, and rewriting that vendored file to make a check pass would end the byte-identity claim its `ORIGIN.md` makes. An exception with a reason is the intended answer; a rewritten vendored file is a quiet fork.
+- `link-exceptions.txt`: two entries added for exactly that case, `audit-reproducibility` and `interview-me` pointing three levels up at `templates/`, with the upstream, the commit and the reason on the line.
+- `skills/review-panel/05-reproducibility-reviewer`: `scripts/scan_grouped.py` groups the integrity scan's leads by idiom, so a repeated pattern is one finding rather than forty. The seat's `SKILL.md` says when to use it. `skills/replay` gains the fixtures and results behind it, and `skills/retro/proposals/integrity-scan-no-dedupe` is updated from a proposal to a guarded fix.
+- The core also gained `.github/workflows/checks.yml`, which runs the structural checks on every push and pull request. It is not carried here: this repository's own workflow files are left alone.
+
 ## v1.0.8 - 2026-12-31
 
 Core `c48a990` carried down from the shared pipeline: the statistics and figures seats recompute the arithmetic instead of asserting it.

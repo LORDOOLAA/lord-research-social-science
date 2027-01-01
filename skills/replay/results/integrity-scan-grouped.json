@@ -1,0 +1,40 @@
+{
+ "id": "integrity-scan-grouped",
+ "proposal": "integrity-scan-no-dedupe",
+ "kind": "behaviour",
+ "what": "The reproducibility seat's grouped scan reports four call sites of one idiom as one lead with four sites, and reports three distinct idioms as three leads with none repeated.",
+ "proves": "The grouping separates the two shapes a real scan produces: a paper where the same bare `except` or `dict.get(k, 0)` recurs at many sites, which read as many findings and is one, and a paper where each hit is its own thing. It also proves the vendored scan still runs unchanged underneath, since the grouping reads its JSON.",
+ "does_not_prove": "That any lead is a defect. Every lead still has to be read in context, and a group of four sites can be one problem, four, or none. The grouping changes the reading cost, not the verdict.",
+ "cases": [
+  {
+   "name": "recorded shape: one idiom at four call sites",
+   "argv": "/workspace/research-skills/skills/review-panel/05-reproducibility-reviewer/scripts/scan_grouped.py /workspace/research-skills/skills/replay/fixtures/integrity_repeated",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "# Integrity scan, grouped: /workspace/research-skills/skills/replay/fixtures/integrity_repeated",
+    "4 leads in 1 idiom on 1 file; 3 leads repeat an idiom already listed.",
+    "| code | sites | idiom | note |"
+   ]
+  },
+  {
+   "name": "control: three distinct idioms, none repeated",
+   "argv": "/workspace/research-skills/skills/review-panel/05-reproducibility-reviewer/scripts/scan_grouped.py /workspace/research-skills/skills/replay/fixtures/integrity_distinct",
+   "exit": 0,
+   "expect_exit": 0,
+   "missing_strings": [],
+   "pass": true,
+   "output_head": [
+    "# Integrity scan, grouped: /workspace/research-skills/skills/replay/fixtures/integrity_distinct",
+    "3 leads in 3 idioms on 1 file; 0 leads repeat an idiom already listed.",
+    "| code | sites | idiom | note |"
+   ]
+  }
+ ],
+ "pass": true,
+ "tree": "/workspace/research-skills/skills/review-panel",
+ "regression_failures": [],
+ "verdict": "accept"
+}

@@ -2,7 +2,7 @@
  "cluster": "integrity-scan-no-dedupe",
  "title": "The integrity scan reports the same idiom once per hit",
  "target": "skills/review-panel/vendor/science-skill",
- "state": "needs-guard",
+ "state": "applied",
  "runs": [
   "2026-12-28-composite-panel",
   "2026-12-28-threshold-panel"
@@ -11,8 +11,8 @@
  "attempts_in_trace": 2,
  "extra_tool_calls": 1,
  "requirement": "Group identical idioms and print one line per idiom with its count.",
- "guard": null,
- "check": null,
+ "guard": "skills/review-panel/05-reproducibility-reviewer/scripts/scan_grouped.py",
+ "check": "integrity-scan-grouped",
  "blocked_by": "The scan is vendored. A local edit is overwritten by the next vendor sync, so the change has to go upstream.",
  "evidence": [
   {
